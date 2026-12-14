@@ -31,18 +31,17 @@
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
-    <link rel="stylesheet" type="text/css" href="../../_static/css/score.css?v=d7d4a875" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/score.css?v=5737673c" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/score_needs.css?v=6a6a7ab0" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/score_design.css?v=f381fa98" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/modern.css?v=803738c0" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/modern.css?v=c1bc121d" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -58,8 +57,6 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
     <script src="../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-    <script src="../../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-    <script src="../../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
     <script src="../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'internals/extensions/mounts_internals';</script>
     <script>
@@ -415,6 +412,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../decisions/index.html">Decisions And Concepts</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../requirements/index.html">Requirements</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../breaking_changes.html">Breaking Changes</a></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Extensions</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="metamodel.html">Metamodel</a></li>
 <li class="toctree-l2"><a class="reference internal" href="rst_filebased_testing.html">Filebased Testing</a></li>
@@ -491,7 +489,7 @@
 <span id="score-mounts-internals"></span><h1>Mounts extension internals<a class="headerlink" href="#mounts-extension-internals" title="Link to this heading">#</a></h1>
 <p>This page is for maintainers of <code class="docutils literal notranslate"><span class="pre">score_mounts</span></code>. User-facing bundle and mount
 semantics are documented in <a class="reference internal" href="../../concepts/mounts/index.html#docs-concept-mounts"><span class="std std-ref">Documentation bundles and mounts</span></a>; BUILD usage is in
-<a class="reference internal" href="../../how-to/bundles/index.html#howto-mount-external-sources"><span class="std std-ref">How to use bundles</span></a>.</p>
+<a class="reference internal" href="../../how-to/bundles/index.html#howto-mount-external-sources"><span class="std std-ref">Use Documentation Bundles</span></a>.</p>
 <section id="architecture-and-manifest-contract">
 <h2>Architecture and manifest contract<a class="headerlink" href="#architecture-and-manifest-contract" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">docs.bzl</span></code> owns bundle graph traversal. Its composition-manifest rule turns the
@@ -560,8 +558,9 @@ manifest entry into the <code class="docutils literal notranslate"><span class="
 </section>
 <section id="directory-resolution">
 <h2>Directory resolution<a class="headerlink" href="#directory-resolution" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">score_mounts._resolver.resolve_walk_dir</span></code> selects the directory that
-<code class="docutils literal notranslate"><span class="pre">sphinx_mounts</span></code> walks. The source directory is never copied.</p>
+<p><code class="docutils literal notranslate"><span class="pre">score_mounts._resolver.resolve_location</span></code> selects the directory that
+<code class="docutils literal notranslate"><span class="pre">sphinx_mounts</span></code> walks, and the location of each asset. The source directory
+is never copied.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Build context</p></th>
@@ -584,7 +583,7 @@ manifest entry into the <code class="docutils literal notranslate"><span class="
 <p>External short paths begin with <code class="docutils literal notranslate"><span class="pre">../&lt;repo&gt;+</span></code> relative to the runfiles
 <code class="docutils literal notranslate"><span class="pre">_main</span></code> directory. The resolver therefore prefixes <code class="docutils literal notranslate"><span class="pre">_main</span></code> before turning
 that path into an absolute path. This distinction is covered by unit tests and
-the public <code class="docutils literal notranslate"><span class="pre">docs_bzl</span></code> integration suite; do not resolve an external runtime path
+the public <code class="docutils literal notranslate"><span class="pre">end_to_end</span></code> integration suite; do not resolve an external runtime path
 relative to the manifest file, because the manifest can live below a Bazel
 package directory.</p>
 <p>Incremental builds use the same resolver in <code class="docutils literal notranslate"><span class="pre">src/docs_cli/cli.py</span></code> to add every
@@ -601,7 +600,13 @@ IDE tooling can discover one configuration while walking up from either source
 tree.</p>
 <p>The ordering is significant: <code class="docutils literal notranslate"><span class="pre">score_mounts</span></code> runs before <code class="docutils literal notranslate"><span class="pre">sphinx_mounts</span></code> so
 the manifest is authoritative at build time, and <code class="docutils literal notranslate"><span class="pre">score_sync_toml</span></code> runs after
-it so the TOML writer sees the resolved structured entries.</p>
+it so the TOML writer sees the resolved structured entries.
+Whenever a manifest exists, <code class="docutils literal notranslate"><span class="pre">score_mounts</span></code> turns off the <code class="docutils literal notranslate"><span class="pre">ubproject.toml</span></code>
+reading of <code class="docutils literal notranslate"><span class="pre">sphinx_mounts</span></code>, so a file left over from an earlier build cannot
+change the mounts. This also turns off variant rules
+(<code class="docutils literal notranslate"><span class="pre">[[source.variant_sources]]</span></code>) in that file, which docs-as-code does not use.
+Builds without a manifest, such as Esbonio and direct Sphinx runs, still read
+their mounts from <code class="docutils literal notranslate"><span class="pre">ubproject.toml</span></code>.</p>
 </section>
 <section id="why-bundles-are-not-materialized">
 <h2>Why bundles are not materialized<a class="headerlink" href="#why-bundles-are-not-materialized" title="Link to this heading">#</a></h2>
@@ -621,9 +626,9 @@ deduplication.</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">test</span> <span class="pre">//src/extensions/score_mounts:score_mounts_tests</span></code> for manifest
 parsing and path resolution;</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">.venv_docs/bin/python</span> <span class="pre">-m</span> <span class="pre">pytest</span> <span class="pre">-vv</span> <span class="pre">src/tests/docs_bzl/test_nested_bundles.py</span>
-<span class="pre">src/tests/docs_bzl/test_external_bundle.py</span>
-<span class="pre">src/tests/docs_bzl/test_invalid_bundle_placements.py</span></code> for
+<li><p><code class="docutils literal notranslate"><span class="pre">.venv_docs/bin/python</span> <span class="pre">-m</span> <span class="pre">pytest</span> <span class="pre">-vv</span> <span class="pre">src/tests/end_to_end/test_nested_bundles.py</span>
+<span class="pre">src/tests/end_to_end/test_external_bundle.py</span>
+<span class="pre">src/tests/end_to_end/test_invalid_bundle_placements.py</span></code> for
 mounted rendering, toctree attachment, external bundles under <code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">run</span></code>,
 sandboxed external builds, and placement conflicts; and</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">bazel</span> <span class="pre">test</span> <span class="pre">//...</span></code> for the internal extension unit tests.</p></li>

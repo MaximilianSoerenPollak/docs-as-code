@@ -31,18 +31,17 @@
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
-    <link rel="stylesheet" type="text/css" href="../../_static/css/score.css?v=d7d4a875" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/score.css?v=5737673c" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/score_needs.css?v=6a6a7ab0" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/score_design.css?v=f381fa98" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/modern.css?v=803738c0" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/modern.css?v=c1bc121d" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -58,8 +57,6 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
     <script src="../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-    <script src="../../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-    <script src="../../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
     <script src="../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
     <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
     <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs";
@@ -436,7 +433,7 @@ window.runMermaid = runMermaid;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Testing" href="../testing.html" />
-    <link rel="prev" title="Tooling Verification" href="tooling_verification.html" />
+    <link rel="prev" title="Tool Requirements" href="requirements.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -781,12 +778,11 @@ window.runMermaid = runMermaid;</script>
 <li class="toctree-l2"><a class="reference internal" href="capabilities.html">Capabilities - A High Level Overview</a></li>
 <li class="toctree-l2"><a class="reference internal" href="process_overview.html">Process Requirements Overview</a></li>
 <li class="toctree-l2"><a class="reference internal" href="requirements.html">Tool Requirements</a></li>
-<li class="toctree-l2"><a class="reference internal" href="requirement_coverage.html">Requirement Test Coverage</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tooling_verification.html">Tooling Verification</a></li>
 <li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Doc-as-Code Tool Verification Report</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="../testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../breaking_changes.html">Breaking Changes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../extensions/index.html">Extensions</a></li>
 </ul>
 </div>
@@ -905,7 +901,7 @@ using the configured Sphinx, Python, and diagram-generation toolchains.</p>
 </section>
 <section id="report-record">
 <h2>Report record<a class="headerlink" href="#report-record" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-e3eb1b45">
+<div class="need_container docutils container" id="SNCB-7a2d9d1c">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_doc_tool table" id="doc_tool__score_docs_as_code">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -924,13 +920,14 @@ using the configured Sphinx, Python, and diagram-generation toolchains.</p>
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_safety_affected"><span class="needs_label">safety_affected: </span><span class="needs_data">YES</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_docs_as_code</span></span></div>
+<div class="line"><span class="needs_safety_affected"><span class="needs_label">safety_affected: </span><span class="needs_data">YES</span></span></div>
 <div class="line"><span class="needs_security_affected"><span class="needs_label">security_affected: </span><span class="needs_data">YES</span></span></div>
 <div class="line"><span class="needs_tcl"><span class="needs_label">tcl: </span><span class="needs_data">LOW</span></span></div>
 <div class="line"><span class="needs_tool_version"><span class="needs_label">tool_version: </span><span class="needs_data">v8.1.2</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>3</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/tool_management/tool_management_workproducts.html#wp__tool_verification_report">wp__tool_verification_report</a></span></span></div>
+<div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/tool_management/tool_management_workproducts.html#wp__tool_verification_report">wp__tool_verification_report</a></span></span></div>
 <div class="line">has: <span class="belongs_to"><span><a class="reference internal" href="#tool_usecase__docs_as_code__architecture" title="doc_tool__score_docs_as_code">tool_usecase__docs_as_code__architecture</a>, <a class="reference internal" href="#tool_usecase__docs_as_code__assumptions" title="doc_tool__score_docs_as_code">tool_usecase__docs_as_code__assumptions</a>, <a class="reference internal" href="#tool_usecase__docs_as_code__backlinks" title="doc_tool__score_docs_as_code">tool_usecase__docs_as_code__backlinks</a>, <a class="reference internal" href="#tool_usecase__docs_as_code__coverage" title="doc_tool__score_docs_as_code">tool_usecase__docs_as_code__coverage</a>, <a class="reference internal" href="#tool_usecase__docs_as_code__generation" title="doc_tool__score_docs_as_code">tool_usecase__docs_as_code__generation</a>, <a class="reference internal" href="#tool_usecase__docs_as_code__metamodel" title="doc_tool__score_docs_as_code">tool_usecase__docs_as_code__metamodel</a>, <a class="reference internal" href="#tool_usecase__docs_as_code__safety_links" title="doc_tool__score_docs_as_code">tool_usecase__docs_as_code__safety_links</a>, <a class="reference internal" href="#tool_usecase__docs_as_code__test_linkage" title="doc_tool__score_docs_as_code">tool_usecase__docs_as_code__test_linkage</a>, <a class="reference internal" href="#tool_usecase__docs_as_code__test_refs" title="doc_tool__score_docs_as_code">tool_usecase__docs_as_code__test_refs</a></span></span></div>
 </span></div>
 </div>
@@ -961,32 +958,31 @@ documentation and traceability data from RST/Markdown sources.</p></td>
 is the concise statement of the project context in which the tool is used; the
 detailed evaluation is shown in the sections below.</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="#tool_usecase__docs_as_code__metamodel" title="tool_usecase__docs_as_code__metamodel"><em class="xref need">Enforce document types and attributes (tool_usecase__docs_as_code__metamodel)</em></a>: Enforce document types and mandatory attributes such as id, status, security, safety, and realizes. See, for example, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/documentation_management/guidance/documentation_process_reqs.html#gd_req__doc_attr_status">gd_req__doc_attr_status</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_attr_uid">gd_req__req_attr_uid</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_attr_safety">gd_req__req_attr_safety</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/architecture_design/guidance/architecture_process_reqs.html#gd_req__arch_attr_safety">gd_req__arch_attr_safety</a>, and <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_check_mandatory">gd_req__req_check_mandatory</a>.</p></li>
-<li><p><a class="reference internal" href="#tool_usecase__docs_as_code__safety_links" title="tool_usecase__docs_as_code__safety_links"><em class="xref need">Enforce safety-critical links (tool_usecase__docs_as_code__safety_links)</em></a>: Enforce that links between safety-relevant needs preserve the required safety relationships. See <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_linkage_safety">gd_req__req_linkage_safety</a>.</p></li>
-<li><p><a class="reference internal" href="#tool_usecase__docs_as_code__coverage" title="tool_usecase__docs_as_code__coverage"><em class="xref need">Calculate requirement coverage (tool_usecase__docs_as_code__coverage)</em></a>: Count, per requirement type, the requirements carrying a <code class="docutils literal notranslate"><span class="pre">testlink</span></code> and compute link-coverage percentages. See <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/verification/guidance/verification_process_reqs.html#gd_req__verification_reporting">gd_req__verification_reporting</a>.</p></li>
-<li><p><a class="reference internal" href="#tool_usecase__docs_as_code__architecture" title="tool_usecase__docs_as_code__architecture"><em class="xref need">Generate architecture diagrams (tool_usecase__docs_as_code__architecture)</em></a>: Generate architecture diagrams. See <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/architecture_design/guidance/architecture_process_reqs.html#gd_req__arch_viewpoints">gd_req__arch_viewpoints</a>.</p></li>
-<li><p><a class="reference internal" href="#tool_usecase__docs_as_code__test_linkage" title="tool_usecase__docs_as_code__test_linkage"><em class="xref need">Resolve testcase verification links (tool_usecase__docs_as_code__test_linkage)</em></a>: For each <code class="docutils literal notranslate"><span class="pre">testcase</span></code> need, resolve its <code class="docutils literal notranslate"><span class="pre">partially_verifies</span></code>/<code class="docutils literal notranslate"><span class="pre">fully_verifies</span></code> references against the needs set. See <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_attr_testlink">gd_req__req_attr_testlink</a> and <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/verification/guidance/verification_process_reqs.html#gd_req__verification_reporting">gd_req__verification_reporting</a>.</p></li>
-<li><p><a class="reference internal" href="#tool_usecase__docs_as_code__test_refs" title="tool_usecase__docs_as_code__test_refs"><em class="xref need">Validate testcase references (tool_usecase__docs_as_code__test_refs)</em></a>: Check that test references are present and point to the intended requirements. See <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_attr_testlink">gd_req__req_attr_testlink</a>.</p></li>
-<li><p><a class="reference internal" href="#tool_usecase__docs_as_code__assumptions" title="tool_usecase__docs_as_code__assumptions"><em class="xref need">List assumptions of use (tool_usecase__docs_as_code__assumptions)</em></a>: Use <code class="docutils literal notranslate"><span class="pre">needtable</span></code> to communicate safety-critical assumptions of use in safety manuals. See <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/safety_management/guidance/guideline_safety_management.html#gd_guidl__saf_man">gd_guidl__saf_man</a> and <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/safety_management/safety_management_workproducts.html#wp__platform_safety_manual">wp__platform_safety_manual</a>.</p></li>
-<li><p><a class="reference internal" href="#tool_usecase__docs_as_code__backlinks" title="tool_usecase__docs_as_code__backlinks"><em class="xref need">Generate traceability backlinks (tool_usecase__docs_as_code__backlinks)</em></a>: Generate correct backlinks for links between Needs items to provide bi-directional traceability. See <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/general_concepts/score_traceability_concept.html#doc_concept__general_traceability">doc_concept__general_traceability</a>.</p></li>
-<li><p><a class="reference internal" href="#tool_usecase__docs_as_code__generation" title="tool_usecase__docs_as_code__generation"><em class="xref need">Generate HTML documentation (tool_usecase__docs_as_code__generation)</em></a>: Generate complete and correct HTML apart from the aspects covered by the other use cases. See <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/documentation_management/guidance/documentation_process_reqs.html#gd_req__doc_attributes_manual">gd_req__doc_attributes_manual</a> and <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/documentation_management/guidance/documentation_process_reqs.html#gd_req__doc_attr_status">gd_req__doc_attr_status</a>.</p></li>
+<li><p><a class="reference internal" href="#tool_usecase__docs_as_code__metamodel" title="tool_usecase__docs_as_code__metamodel"><em class="xref need">Enforce document types and attributes (tool_usecase__docs_as_code__metamodel)</em></a>: Enforce document types and mandatory attributes such as id, status, security, safety, and realizes. See, for example, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/documentation_management/guidance/documentation_process_reqs.html#gd_req__doc_attr_status">gd_req__doc_attr_status</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_attr_uid">gd_req__req_attr_uid</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_attr_safety">gd_req__req_attr_safety</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/architecture_design/guidance/architecture_process_reqs.html#gd_req__arch_attr_safety">gd_req__arch_attr_safety</a>, and <a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_check_mandatory">gd_req__req_check_mandatory</a>.</p></li>
+<li><p><a class="reference internal" href="#tool_usecase__docs_as_code__safety_links" title="tool_usecase__docs_as_code__safety_links"><em class="xref need">Enforce safety-critical links (tool_usecase__docs_as_code__safety_links)</em></a>: Enforce that links between safety-relevant needs preserve the required safety relationships. See <a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_linkage_safety">gd_req__req_linkage_safety</a>.</p></li>
+<li><p><a class="reference internal" href="#tool_usecase__docs_as_code__coverage" title="tool_usecase__docs_as_code__coverage"><em class="xref need">Calculate requirement coverage (tool_usecase__docs_as_code__coverage)</em></a>: Count, per requirement type, the requirements carrying a <code class="docutils literal notranslate"><span class="pre">testlink</span></code> and compute link-coverage percentages. See <a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/verification/guidance/verification_process_reqs.html#gd_req__verification_reporting">gd_req__verification_reporting</a>.</p></li>
+<li><p><a class="reference internal" href="#tool_usecase__docs_as_code__architecture" title="tool_usecase__docs_as_code__architecture"><em class="xref need">Generate architecture diagrams (tool_usecase__docs_as_code__architecture)</em></a>: Generate architecture diagrams. See <a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/architecture_design/guidance/architecture_process_reqs.html#gd_req__arch_viewpoints">gd_req__arch_viewpoints</a>.</p></li>
+<li><p><a class="reference internal" href="#tool_usecase__docs_as_code__test_linkage" title="tool_usecase__docs_as_code__test_linkage"><em class="xref need">Resolve testcase verification links (tool_usecase__docs_as_code__test_linkage)</em></a>: For each <code class="docutils literal notranslate"><span class="pre">testcase</span></code> need, resolve its <code class="docutils literal notranslate"><span class="pre">partially_verifies</span></code>/<code class="docutils literal notranslate"><span class="pre">fully_verifies</span></code> references against the needs set. See <a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_attr_testlink">gd_req__req_attr_testlink</a> and <a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/verification/guidance/verification_process_reqs.html#gd_req__verification_reporting">gd_req__verification_reporting</a>.</p></li>
+<li><p><a class="reference internal" href="#tool_usecase__docs_as_code__test_refs" title="tool_usecase__docs_as_code__test_refs"><em class="xref need">Validate testcase references (tool_usecase__docs_as_code__test_refs)</em></a>: Check that test references are present and point to the intended requirements. See <a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_attr_testlink">gd_req__req_attr_testlink</a>.</p></li>
+<li><p><a class="reference internal" href="#tool_usecase__docs_as_code__assumptions" title="tool_usecase__docs_as_code__assumptions"><em class="xref need">List assumptions of use (tool_usecase__docs_as_code__assumptions)</em></a>: Use <code class="docutils literal notranslate"><span class="pre">needtable</span></code> to communicate safety-critical assumptions of use in safety manuals. See <a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/safety_management/guidance/guideline_safety_management.html#gd_guidl__saf_man">gd_guidl__saf_man</a> and <a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/safety_management/safety_management_workproducts.html#wp__platform_safety_manual">wp__platform_safety_manual</a>.</p></li>
+<li><p><a class="reference internal" href="#tool_usecase__docs_as_code__backlinks" title="tool_usecase__docs_as_code__backlinks"><em class="xref need">Generate traceability backlinks (tool_usecase__docs_as_code__backlinks)</em></a>: Generate correct backlinks for links between Needs items to provide bi-directional traceability. See <a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/general_concepts/score_traceability_concept.html#doc_concept__general_traceability">doc_concept__general_traceability</a>.</p></li>
+<li><p><a class="reference internal" href="#tool_usecase__docs_as_code__generation" title="tool_usecase__docs_as_code__generation"><em class="xref need">Generate HTML documentation (tool_usecase__docs_as_code__generation)</em></a>: Generate complete and correct HTML apart from the aspects covered by the other use cases. See <a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/documentation_management/guidance/documentation_process_reqs.html#gd_req__doc_attributes_manual">gd_req__doc_attributes_manual</a> and <a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/documentation_management/guidance/documentation_process_reqs.html#gd_req__doc_attr_status">gd_req__doc_attr_status</a>.</p></li>
 </ul>
 </section>
 <section id="conclusion">
 <h3>Conclusion<a class="headerlink" href="#conclusion" title="Link to this heading">#</a></h3>
 <p><em>Generated from linked report records.</em></p>
-<p>The generated conclusion is summarized from the owned
-<code class="docutils literal notranslate"><span class="pre">potential_tool_malfunction</span></code> records:</p>
+<p>The tool <strong>must be qualified</strong> (<code class="docutils literal notranslate"><span class="pre">tcl:</span> <span class="pre">LOW</span></code>): 7 of its 9 potential malfunctions
+can affect safety without being detected reliably.</p>
 <ul class="simple">
-<li><p><strong>Safety:</strong> <code class="docutils literal notranslate"><span class="pre">8/9</span></code> potential tool
-malfunctions affect safety → <code class="docutils literal notranslate"><span class="pre">safety_affected:</span> <span class="pre">YES</span></code>.</p></li>
-<li><p><strong>Detection:</strong> <code class="docutils literal notranslate"><span class="pre">7/8</span></code> safety-
-relevant malfunctions have insufficient detection → <code class="docutils literal notranslate"><span class="pre">tcl:</span> <span class="pre">LOW</span></code>.</p></li>
-<li><p><strong>Qualification:</strong> → qualification of <code class="docutils literal notranslate"><span class="pre">48</span></code> tool
-requirements is <strong>required</strong>.</p></li>
-<li><p><strong>Testcase coverage:</strong> <code class="docutils literal notranslate"><span class="pre">1/7</span></code>
-qualification-relevant malfunctions are fully covered by passed,
-fully-verifying testcases.</p></li>
+<li><p><strong>Qualification scope:</strong> 47 tool requirements to be verified by testcases.</p></li>
+<li><p><strong>Verification:</strong> 36 are linked to a fully verifying testcase,
+5 only to partially verifying ones, 6 to none.
+All 65 verifying testcases passed.</p></li>
+<li><p><strong>Coverage:</strong> 2 of 7 malfunctions are fully covered by passed testcases.</p></li>
+<li><p><strong>Outside this report:</strong> the <code class="docutils literal notranslate"><span class="pre">score_docs_as_code</span></code> module also contains
+23 tool requirements and 693 testcases
+that this report does not reach.</p></li>
 </ul>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
@@ -1007,6 +1003,34 @@ fully-verifying testcases.</p></li>
 </div>
 </div>
 </div>
+</section>
+<section id="how-the-conclusion-is-derived">
+<h3>How the conclusion is derived<a class="headerlink" href="#how-the-conclusion-is-derived" title="Link to this heading">#</a></h3>
+<p><em>Generated from linked report records.</em></p>
+<p><strong>Classification.</strong> A potential malfunction needs qualification if it can
+affect safety and the safety measures in place do not detect it reliably before
+its output is relied on; one such malfunction is enough to set the tool
+confidence level to <code class="docutils literal notranslate"><span class="pre">LOW</span></code>. 8 of 9 potential malfunctions can
+affect safety; for 7 of these, detection is insufficient.</p>
+<p><strong>Qualification scope.</strong> The scope consists of the
+47 tool requirements that the malfunctions needing
+qualification violate; each has to be verified by testcases.
+The malfunctions of this report violate 2 further tool requirements.
+Only malfunctions that need no qualification violate
+them, so they are out of scope.</p>
+<p><strong>Verification.</strong> “Fully” and “partially” describe how a testcase is linked
+to a tool requirement (<code class="docutils literal notranslate"><span class="pre">fully_verifies</span></code> or <code class="docutils literal notranslate"><span class="pre">partially_verifies</span></code>), not its
+result. A malfunction counts as covered once every tool requirement it violates
+is fully verified by a passed testcase. The tool qualification matrix shows
+these links per malfunction.</p>
+<p><strong>Outside this report.</strong> The report only sees what its own records link to.
+The 23 tool requirements outside this report
+are violated by none of its potential malfunctions; they are listed at
+the end of this report.
+The 693 testcases outside this report verify none of its
+tool requirements; 677 of them verify no requirement at all.
+Either they are irrelevant for the evaluated use cases, or a use case or
+malfunction is missing from this report.</p>
 </section>
 <section id="tool-verification-graph">
 <h3>Tool verification graph<a class="headerlink" href="#tool-verification-graph" title="Link to this heading">#</a></h3>
@@ -1417,6 +1441,7 @@ verification link.</p>
 <div class="line"><a class="reference internal" href="requirements.html#tool_req__docs_saf_attrs_mitigated_by" title="tool_req__docs_saf_attrs_mitigated_by"><em class="xref need">tool_req__docs_saf_attrs_mitigated_by</em></a>,</div>
 <div class="line"><a class="reference internal" href="requirements.html#tool_req__docs_saf_attrs_mitigation_issue" title="tool_req__docs_saf_attrs_mitigation_issue"><em class="xref need">tool_req__docs_saf_attrs_mitigation_issue</em></a>,</div>
 <div class="line"><a class="reference internal" href="requirements.html#tool_req__docs_saf_attrs_sufficient" title="tool_req__docs_saf_attrs_sufficient"><em class="xref need">tool_req__docs_saf_attrs_sufficient</em></a>,</div>
+<div class="line"><a class="reference internal" href="requirements.html#tool_req__docs_saf_attrs_sufficient_check" title="tool_req__docs_saf_attrs_sufficient_check"><em class="xref need">tool_req__docs_saf_attrs_sufficient_check</em></a>,</div>
 <div class="line"><a class="reference internal" href="requirements.html#tool_req__docs_saf_attrs_content" title="tool_req__docs_saf_attrs_content"><em class="xref need">tool_req__docs_saf_attrs_content</em></a>,</div>
 <div class="line"><a class="reference internal" href="requirements.html#tool_req__docs_saf_attrs_violates" title="tool_req__docs_saf_attrs_violates"><em class="xref need">tool_req__docs_saf_attrs_violates</em></a>,</div>
 <div class="line"><a class="reference internal" href="requirements.html#tool_req__docs_saf_attrs_mandatory" title="tool_req__docs_saf_attrs_mandatory"><em class="xref need">tool_req__docs_saf_attrs_mandatory</em></a>,</div>
@@ -1434,8 +1459,7 @@ verification link.</p>
 </td>
 <td><div class="line-block">
 <div class="line"><a class="reference internal" href="requirements.html#tool_req__docs_common_attr_id" title="tool_req__docs_common_attr_id"><em class="xref need">tool_req__docs_common_attr_id</em></a>,</div>
-<div class="line"><a class="reference internal" href="requirements.html#tool_req__docs_common_attr_description" title="tool_req__docs_common_attr_description"><em class="xref need">tool_req__docs_common_attr_description</em></a>,</div>
-<div class="line"><a class="reference internal" href="requirements.html#tool_req__docs_saf_attrs_sufficient_check" title="tool_req__docs_saf_attrs_sufficient_check"><em class="xref need">tool_req__docs_saf_attrs_sufficient_check</em></a></div>
+<div class="line"><a class="reference internal" href="requirements.html#tool_req__docs_common_attr_description" title="tool_req__docs_common_attr_description"><em class="xref need">tool_req__docs_common_attr_description</em></a></div>
 </div>
 </td>
 </tr>
@@ -1544,10 +1568,7 @@ verification link.</p>
 <div class="line"><a class="reference internal" href="requirements.html#tool_req__docs_arch_link_fulfils_aou" title="tool_req__docs_arch_link_fulfils_aou"><em class="xref need">tool_req__docs_arch_link_fulfils_aou</em></a></div>
 </div>
 </td>
-<td><div class="line-block">
-<div class="line"><a class="reference internal" href="requirements.html#tool_req__docs_req_types" title="tool_req__docs_req_types"><em class="xref need">tool_req__docs_req_types</em></a></div>
-</div>
-</td>
+<td><p>—</p></td>
 <td><p>—</p></td>
 </tr>
 <tr class="row-even"><td><div class="line-block">
@@ -1571,6 +1592,47 @@ verification link.</p>
 </table>
 </div>
 </section>
+<section id="verifying-testcases">
+<h3>Verifying testcases<a class="headerlink" href="#verifying-testcases" title="Link to this heading">#</a></h3>
+<p><em>Generated from linked report records.</em></p>
+<p>The 65 testcases that verify the tool requirements in the
+qualification scope were designed as follows:</p>
+<ul class="simple">
+<li><p><strong>Test types:</strong> <code class="docutils literal notranslate"><span class="pre">interface-test</span></code> (40), <code class="docutils literal notranslate"><span class="pre">requirements-based</span></code> (25).</p></li>
+<li><p><strong>Derivation techniques:</strong> <code class="docutils literal notranslate"><span class="pre">boundary-values</span></code> (9), <code class="docutils literal notranslate"><span class="pre">design-analysis</span></code> (1), <code class="docutils literal notranslate"><span class="pre">equivalence-classes</span></code> (11), <code class="docutils literal notranslate"><span class="pre">explorative-testing</span></code> (32), <code class="docutils literal notranslate"><span class="pre">requirements-analysis</span></code> (12).</p></li>
+</ul>
+</section>
+<section id="not-covered-by-this-report">
+<h3>Not covered by this report<a class="headerlink" href="#not-covered-by-this-report" title="Link to this heading">#</a></h3>
+<p><em>Generated from the Bazel module that owns this report.</em></p>
+<p>No potential malfunction of this report violates the following tool
+requirements of the <code class="docutils literal notranslate"><span class="pre">score_docs_as_code</span></code> Bazel module:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="requirements.html#tool_req__docs_arch_attr_mandatory" title="tool_req__docs_arch_attr_mandatory"><em class="xref need">Architecture Mandatory Attributes (tool_req__docs_arch_attr_mandatory)</em></a></p></li>
+<li><p><a class="reference internal" href="requirements.html#tool_req__docs_arch_link_qm_to_safety_req" title="tool_req__docs_arch_link_qm_to_safety_req"><em class="xref need">Ensure qm architecture elements do not fulfill safety requirements (tool_req__docs_arch_link_qm_to_safety_req)</em></a></p></li>
+<li><p><a class="reference internal" href="requirements.html#tool_req__docs_arch_links" title="tool_req__docs_arch_links"><em class="xref need">Architecture diagram links (tool_req__docs_arch_links)</em></a></p></li>
+<li><p><a class="reference internal" href="requirements.html#tool_req__docs_arch_types" title="tool_req__docs_arch_types"><em class="xref need">Architecture Types (tool_req__docs_arch_types)</em></a></p></li>
+<li><p><a class="reference internal" href="requirements.html#tool_req__docs_common_attr_status_invalid" title="tool_req__docs_common_attr_status_invalid"><em class="xref need">Status: skip checks for invalid needs (tool_req__docs_common_attr_status_invalid)</em></a></p></li>
+<li><p><a class="reference internal" href="requirements.html#tool_req__docs_common_attr_suspicious" title="tool_req__docs_common_attr_suspicious"><em class="xref need">Suspicious: Enforce attribute (tool_req__docs_common_attr_suspicious)</em></a></p></li>
+<li><p><a class="reference internal" href="requirements.html#tool_req__docs_dd_feature_flag" title="tool_req__docs_dd_feature_flag"><em class="xref need">Feature Flags (tool_req__docs_dd_feature_flag)</em></a></p></li>
+<li><p><a class="reference internal" href="requirements.html#tool_req__docs_dd_link_source_code_link" title="tool_req__docs_dd_link_source_code_link"><em class="xref need">Supports linking to source code (tool_req__docs_dd_link_source_code_link)</em></a></p></li>
+<li><p><a class="reference internal" href="requirements.html#tool_req__docs_dec_rec_type" title="tool_req__docs_dec_rec_type"><em class="xref need">Decision Record Type (tool_req__docs_dec_rec_type)</em></a></p></li>
+<li><p><a class="reference internal" href="requirements.html#tool_req__docs_doc_generic_optional" title="tool_req__docs_doc_generic_optional"><em class="xref need">Optional links of Generic Documents (tool_req__docs_doc_generic_optional)</em></a></p></li>
+<li><p><a class="reference internal" href="requirements.html#tool_req__docs_req_attr_testcov" title="tool_req__docs_req_attr_testcov"><em class="xref need">Support requirements test coverage (tool_req__docs_req_attr_testcov)</em></a></p></li>
+<li><p><a class="reference internal" href="requirements.html#tool_req__docs_req_types" title="tool_req__docs_req_types"><em class="xref need">Requirements Types (tool_req__docs_req_types)</em></a></p></li>
+<li><p><a class="reference internal" href="requirements.html#tool_req__docs_restrict_needextend" title="tool_req__docs_restrict_needextend"><em class="xref need">Restrict needextend usage (tool_req__docs_restrict_needextend)</em></a></p></li>
+<li><p><a class="reference internal" href="requirements.html#tool_req__docs_saf_attr_dfa_failure_id" title="tool_req__docs_saf_attr_dfa_failure_id"><em class="xref need">DFA: failure id attribute (tool_req__docs_saf_attr_dfa_failure_id)</em></a></p></li>
+<li><p><a class="reference internal" href="requirements.html#tool_req__docs_saf_attrs_root_cause" title="tool_req__docs_saf_attrs_root_cause"><em class="xref need">FMEA: Root Cause Attribute (tool_req__docs_saf_attrs_root_cause)</em></a></p></li>
+<li><p><a class="reference internal" href="requirements.html#tool_req__docs_saf_attrs_safety_relevant" title="tool_req__docs_saf_attrs_safety_relevant"><em class="xref need">Safety Analysis Safety Relevant Attribute (tool_req__docs_saf_attrs_safety_relevant)</em></a></p></li>
+<li><p><a class="reference internal" href="requirements.html#tool_req__docs_saf_types" title="tool_req__docs_saf_types"><em class="xref need">Safety Analysis Need Types (tool_req__docs_saf_types)</em></a></p></li>
+<li><p><a class="reference internal" href="requirements.html#tool_req__docs_sec_attrs_optional" title="tool_req__docs_sec_attrs_optional"><em class="xref need">Security Analysis Optional Attributes (tool_req__docs_sec_attrs_optional)</em></a></p></li>
+<li><p><a class="reference internal" href="requirements.html#tool_req__docs_sec_types" title="tool_req__docs_sec_types"><em class="xref need">Security Analysis Need Types (tool_req__docs_sec_types)</em></a></p></li>
+<li><p><a class="reference internal" href="requirements.html#tool_req__docs_stdreq_types" title="tool_req__docs_stdreq_types"><em class="xref need">Standard Requirement Types (tool_req__docs_stdreq_types)</em></a></p></li>
+<li><p><a class="reference internal" href="requirements.html#tool_req__docs_stdwp_types" title="tool_req__docs_stdwp_types"><em class="xref need">Standard Workproduct Types (tool_req__docs_stdwp_types)</em></a></p></li>
+<li><p><a class="reference internal" href="requirements.html#tool_req__docs_wf_types" title="tool_req__docs_wf_types"><em class="xref need">Workflow Types (tool_req__docs_wf_types)</em></a></p></li>
+<li><p><a class="reference internal" href="requirements.html#tool_req__docs_wp_types" title="tool_req__docs_wp_types"><em class="xref need">Workproduct Types (tool_req__docs_wp_types)</em></a></p></li>
+</ul>
+</section>
 </section>
 <section id="details">
 <h2>Details<a class="headerlink" href="#details" title="Link to this heading">#</a></h2>
@@ -1581,8 +1643,8 @@ safety-relevant danger is the <em>silent</em> failure — a missing warning or a
 output published undetected. A loud CI abort is safe: no wrong output enters
 the baseline.</p></li>
 <li><p><strong>PR Review:</strong> Repository contents are the source of truth and every change
-is reviewed by a committer (<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/roles/index.html#rl__committer">rl__committer</a>,
-<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/general_concepts/score_review_concept.html#doc_concept__wp_inspections">doc_concept__wp_inspections</a>). Still, for silent wrong outputs the
+is reviewed by a committer (<a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/roles/index.html#rl__committer">rl__committer</a>,
+<a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/general_concepts/score_review_concept.html#doc_concept__wp_inspections">doc_concept__wp_inspections</a>). Still, for silent wrong outputs the
 gated CI stays green.</p></li>
 <li><p><strong>Derived-view:</strong> The rendered HTML output is a derived view; the
 authoritative safety artifacts are mostly the source-controlled work
@@ -1591,7 +1653,7 @@ Rendering/preview defects affect reviewer convenience, not safety evidence.</p><
 </ul>
 <p>Each of the following tool capabilities is evaluated as an intended use case
 with its corresponding potential malfunction.</p>
-<div class="need_container docutils container" id="SNCB-c9374e51">
+<div class="need_container docutils container" id="SNCB-9d603623">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_tool_usecase table" id="tool_usecase__docs_as_code__metamodel">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1610,7 +1672,8 @@ with its corresponding potential malfunction.</p>
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_docs_as_code</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">contains: <span class="parent_needs"><span><a class="reference internal" href="#potential_tool_malfunction__docs_as_code__m1" title="tool_usecase__docs_as_code__metamodel">potential_tool_malfunction__docs_as_code__m1</a></span></span></div>
 <div class="line">belongs to: <span class="belongs_to"><span><a class="reference internal" href="#doc_tool__score_docs_as_code" title="tool_usecase__docs_as_code__metamodel">doc_tool__score_docs_as_code</a></span></span></div>
@@ -1621,10 +1684,10 @@ with its corresponding potential malfunction.</p>
 </tr>
 <tr class="content row-odd"><td class="content" colspan="6"><p>Enforce document types and mandatory attributes such as id, status,
 security, safety, and realizes. See, for example,
-<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/documentation_management/guidance/documentation_process_reqs.html#gd_req__doc_attr_status">gd_req__doc_attr_status</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_attr_uid">gd_req__req_attr_uid</a>,
-<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_attr_safety">gd_req__req_attr_safety</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/architecture_design/guidance/architecture_process_reqs.html#gd_req__arch_attr_safety">gd_req__arch_attr_safety</a>,
-and <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_check_mandatory">gd_req__req_check_mandatory</a>.</p>
-<div class="need_container docutils container" id="SNCB-ee6ac6ca">
+<a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/documentation_management/guidance/documentation_process_reqs.html#gd_req__doc_attr_status">gd_req__doc_attr_status</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_attr_uid">gd_req__req_attr_uid</a>,
+<a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_attr_safety">gd_req__req_attr_safety</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/architecture_design/guidance/architecture_process_reqs.html#gd_req__arch_attr_safety">gd_req__arch_attr_safety</a>,
+and <a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_check_mandatory">gd_req__req_check_mandatory</a>.</p>
+<div class="need_container docutils container" id="SNCB-610eaa2e">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__docs_as_code__m1">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1643,7 +1706,8 @@ and <a class="external_link reference external" href="https://eclipse-score.gith
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_detection_sufficient"><span class="needs_label">detection_sufficient: </span><span class="needs_data">NO</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_docs_as_code</span></span></div>
+<div class="line"><span class="needs_detection_sufficient"><span class="needs_label">detection_sufficient: </span><span class="needs_data">NO</span></span></div>
 <div class="line"><span class="needs_safety_affected"><span class="needs_label">safety_affected: </span><span class="needs_data">YES</span></span></div>
 <div class="line"><span class="needs_safety_measures"><span class="needs_label">safety_measures: </span><span class="needs_data">PR review</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
@@ -1694,7 +1758,7 @@ Confidence (automatic calculation): low.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-563ffd7f">
+<div class="need_container docutils container" id="SNCB-bd622c59">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_tool_usecase table" id="tool_usecase__docs_as_code__safety_links">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1713,7 +1777,8 @@ Confidence (automatic calculation): low.</p>
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_docs_as_code</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">contains: <span class="parent_needs"><span><a class="reference internal" href="#potential_tool_malfunction__docs_as_code__m2" title="tool_usecase__docs_as_code__safety_links">potential_tool_malfunction__docs_as_code__m2</a></span></span></div>
 <div class="line">belongs to: <span class="belongs_to"><span><a class="reference internal" href="#doc_tool__score_docs_as_code" title="tool_usecase__docs_as_code__safety_links">doc_tool__score_docs_as_code</a></span></span></div>
@@ -1723,8 +1788,8 @@ Confidence (automatic calculation): low.</p>
 <td class="meta" colspan="3"></td>
 </tr>
 <tr class="content row-odd"><td class="content" colspan="6"><p>Enforce that links between safety-relevant needs preserve the required
-safety relationships. See <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_linkage_safety">gd_req__req_linkage_safety</a>.</p>
-<div class="need_container docutils container" id="SNCB-33e7b346">
+safety relationships. See <a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_linkage_safety">gd_req__req_linkage_safety</a>.</p>
+<div class="need_container docutils container" id="SNCB-eebdfb72">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__docs_as_code__m2">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1743,7 +1808,8 @@ safety relationships. See <a class="external_link reference external" href="http
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_detection_sufficient"><span class="needs_label">detection_sufficient: </span><span class="needs_data">NO</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_docs_as_code</span></span></div>
+<div class="line"><span class="needs_detection_sufficient"><span class="needs_label">detection_sufficient: </span><span class="needs_data">NO</span></span></div>
 <div class="line"><span class="needs_safety_affected"><span class="needs_label">safety_affected: </span><span class="needs_data">YES</span></span></div>
 <div class="line"><span class="needs_safety_measures"><span class="needs_label">safety_measures: </span><span class="needs_data">PR review</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
@@ -1797,7 +1863,7 @@ carry the same “target at least as safe” obligation as the checked
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-7859bf5e">
+<div class="need_container docutils container" id="SNCB-20529374">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_tool_usecase table" id="tool_usecase__docs_as_code__coverage">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1816,7 +1882,8 @@ carry the same “target at least as safe” obligation as the checked
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_docs_as_code</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">contains: <span class="parent_needs"><span><a class="reference internal" href="#potential_tool_malfunction__docs_as_code__m3" title="tool_usecase__docs_as_code__coverage">potential_tool_malfunction__docs_as_code__m3</a></span></span></div>
 <div class="line">belongs to: <span class="belongs_to"><span><a class="reference internal" href="#doc_tool__score_docs_as_code" title="tool_usecase__docs_as_code__coverage">doc_tool__score_docs_as_code</a></span></span></div>
@@ -1827,8 +1894,8 @@ carry the same “target at least as safe” obligation as the checked
 </tr>
 <tr class="content row-odd"><td class="content" colspan="6"><p>Count, per requirement type, the requirements carrying a <code class="docutils literal notranslate"><span class="pre">testlink</span></code> and
 compute link-coverage percentages. See
-<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/verification/guidance/verification_process_reqs.html#gd_req__verification_reporting">gd_req__verification_reporting</a>.</p>
-<div class="need_container docutils container" id="SNCB-2807aa1d">
+<a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/verification/guidance/verification_process_reqs.html#gd_req__verification_reporting">gd_req__verification_reporting</a>.</p>
+<div class="need_container docutils container" id="SNCB-974430ad">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__docs_as_code__m3">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1847,7 +1914,8 @@ compute link-coverage percentages. See
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_detection_sufficient"><span class="needs_label">detection_sufficient: </span><span class="needs_data">NO</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_docs_as_code</span></span></div>
+<div class="line"><span class="needs_detection_sufficient"><span class="needs_label">detection_sufficient: </span><span class="needs_data">NO</span></span></div>
 <div class="line"><span class="needs_safety_affected"><span class="needs_label">safety_affected: </span><span class="needs_data">YES</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
@@ -1896,7 +1964,7 @@ Confidence (automatic calculation): low.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-c2837759">
+<div class="need_container docutils container" id="SNCB-aec54fa1">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_tool_usecase table" id="tool_usecase__docs_as_code__architecture">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1915,7 +1983,8 @@ Confidence (automatic calculation): low.</p>
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_docs_as_code</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">contains: <span class="parent_needs"><span><a class="reference internal" href="#potential_tool_malfunction__docs_as_code__m4" title="tool_usecase__docs_as_code__architecture">potential_tool_malfunction__docs_as_code__m4</a></span></span></div>
 <div class="line">belongs to: <span class="belongs_to"><span><a class="reference internal" href="#doc_tool__score_docs_as_code" title="tool_usecase__docs_as_code__architecture">doc_tool__score_docs_as_code</a></span></span></div>
@@ -1924,8 +1993,8 @@ Confidence (automatic calculation): low.</p>
 </td>
 <td class="meta" colspan="3"></td>
 </tr>
-<tr class="content row-odd"><td class="content" colspan="6"><p>Generate architecture diagrams. See <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/architecture_design/guidance/architecture_process_reqs.html#gd_req__arch_viewpoints">gd_req__arch_viewpoints</a>.</p>
-<div class="need_container docutils container" id="SNCB-6e95d682">
+<tr class="content row-odd"><td class="content" colspan="6"><p>Generate architecture diagrams. See <a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/architecture_design/guidance/architecture_process_reqs.html#gd_req__arch_viewpoints">gd_req__arch_viewpoints</a>.</p>
+<div class="need_container docutils container" id="SNCB-0e62bf41">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__docs_as_code__m4">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1944,7 +2013,8 @@ Confidence (automatic calculation): low.</p>
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_detection_sufficient"><span class="needs_label">detection_sufficient: </span><span class="needs_data">YES</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_docs_as_code</span></span></div>
+<div class="line"><span class="needs_detection_sufficient"><span class="needs_label">detection_sufficient: </span><span class="needs_data">YES</span></span></div>
 <div class="line"><span class="needs_safety_affected"><span class="needs_label">safety_affected: </span><span class="needs_data">YES</span></span></div>
 <div class="line"><span class="needs_safety_measures"><span class="needs_label">safety_measures: </span><span class="needs_data">PR review includes architecture inspection</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
@@ -1995,7 +2065,7 @@ Confidence (automatic calculation): high.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-63da4341">
+<div class="need_container docutils container" id="SNCB-fee557d6">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_tool_usecase table" id="tool_usecase__docs_as_code__test_linkage">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2014,7 +2084,8 @@ Confidence (automatic calculation): high.</p>
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_docs_as_code</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">contains: <span class="parent_needs"><span><a class="reference internal" href="#potential_tool_malfunction__docs_as_code__m5" title="tool_usecase__docs_as_code__test_linkage">potential_tool_malfunction__docs_as_code__m5</a></span></span></div>
 <div class="line">belongs to: <span class="belongs_to"><span><a class="reference internal" href="#doc_tool__score_docs_as_code" title="tool_usecase__docs_as_code__test_linkage">doc_tool__score_docs_as_code</a></span></span></div>
@@ -2025,9 +2096,9 @@ Confidence (automatic calculation): high.</p>
 </tr>
 <tr class="content row-odd"><td class="content" colspan="6"><p>For each <code class="docutils literal notranslate"><span class="pre">testcase</span></code> need, resolve its
 <code class="docutils literal notranslate"><span class="pre">partially_verifies</span></code>/<code class="docutils literal notranslate"><span class="pre">fully_verifies</span></code> references against the needs set.
-See <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_attr_testlink">gd_req__req_attr_testlink</a> and
-<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/verification/guidance/verification_process_reqs.html#gd_req__verification_reporting">gd_req__verification_reporting</a>.</p>
-<div class="need_container docutils container" id="SNCB-bc5ca730">
+See <a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_attr_testlink">gd_req__req_attr_testlink</a> and
+<a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/verification/guidance/verification_process_reqs.html#gd_req__verification_reporting">gd_req__verification_reporting</a>.</p>
+<div class="need_container docutils container" id="SNCB-af33bf62">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__docs_as_code__m5">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2046,7 +2117,8 @@ See <a class="external_link reference external" href="https://eclipse-score.gith
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_detection_sufficient"><span class="needs_label">detection_sufficient: </span><span class="needs_data">NO</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_docs_as_code</span></span></div>
+<div class="line"><span class="needs_detection_sufficient"><span class="needs_label">detection_sufficient: </span><span class="needs_data">NO</span></span></div>
 <div class="line"><span class="needs_safety_affected"><span class="needs_label">safety_affected: </span><span class="needs_data">YES</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
@@ -2096,7 +2168,7 @@ Confidence (automatic calculation): low.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-43f0c78f">
+<div class="need_container docutils container" id="SNCB-0d0f4304">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_tool_usecase table" id="tool_usecase__docs_as_code__test_refs">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2115,7 +2187,8 @@ Confidence (automatic calculation): low.</p>
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_docs_as_code</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">contains: <span class="parent_needs"><span><a class="reference internal" href="#potential_tool_malfunction__docs_as_code__m6" title="tool_usecase__docs_as_code__test_refs">potential_tool_malfunction__docs_as_code__m6</a></span></span></div>
 <div class="line">belongs to: <span class="belongs_to"><span><a class="reference internal" href="#doc_tool__score_docs_as_code" title="tool_usecase__docs_as_code__test_refs">doc_tool__score_docs_as_code</a></span></span></div>
@@ -2125,8 +2198,8 @@ Confidence (automatic calculation): low.</p>
 <td class="meta" colspan="3"></td>
 </tr>
 <tr class="content row-odd"><td class="content" colspan="6"><p>Check that test references are present and point to the intended
-requirements. See <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_attr_testlink">gd_req__req_attr_testlink</a>.</p>
-<div class="need_container docutils container" id="SNCB-f07c31de">
+requirements. See <a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_attr_testlink">gd_req__req_attr_testlink</a>.</p>
+<div class="need_container docutils container" id="SNCB-fd24d4a8">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__docs_as_code__m6">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2145,7 +2218,8 @@ requirements. See <a class="external_link reference external" href="https://ecli
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_detection_sufficient"><span class="needs_label">detection_sufficient: </span><span class="needs_data">NO</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_docs_as_code</span></span></div>
+<div class="line"><span class="needs_detection_sufficient"><span class="needs_label">detection_sufficient: </span><span class="needs_data">NO</span></span></div>
 <div class="line"><span class="needs_safety_affected"><span class="needs_label">safety_affected: </span><span class="needs_data">YES</span></span></div>
 <div class="line"><span class="needs_safety_measures"><span class="needs_label">safety_measures: </span><span class="needs_data">PR review</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
@@ -2196,7 +2270,7 @@ Confidence (automatic calculation): low.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-f8116c42">
+<div class="need_container docutils container" id="SNCB-082f84b6">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_tool_usecase table" id="tool_usecase__docs_as_code__assumptions">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2215,7 +2289,8 @@ Confidence (automatic calculation): low.</p>
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_docs_as_code</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">contains: <span class="parent_needs"><span><a class="reference internal" href="#potential_tool_malfunction__docs_as_code__m7" title="tool_usecase__docs_as_code__assumptions">potential_tool_malfunction__docs_as_code__m7</a></span></span></div>
 <div class="line">belongs to: <span class="belongs_to"><span><a class="reference internal" href="#doc_tool__score_docs_as_code" title="tool_usecase__docs_as_code__assumptions">doc_tool__score_docs_as_code</a></span></span></div>
@@ -2225,9 +2300,9 @@ Confidence (automatic calculation): low.</p>
 <td class="meta" colspan="3"></td>
 </tr>
 <tr class="content row-odd"><td class="content" colspan="6"><p>Use <code class="docutils literal notranslate"><span class="pre">needtable</span></code> to communicate safety-critical assumptions of use in
-safety manuals. See <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/safety_management/guidance/guideline_safety_management.html#gd_guidl__saf_man">gd_guidl__saf_man</a> and
-<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/safety_management/safety_management_workproducts.html#wp__platform_safety_manual">wp__platform_safety_manual</a>.</p>
-<div class="need_container docutils container" id="SNCB-1bb57f24">
+safety manuals. See <a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/safety_management/guidance/guideline_safety_management.html#gd_guidl__saf_man">gd_guidl__saf_man</a> and
+<a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/safety_management/safety_management_workproducts.html#wp__platform_safety_manual">wp__platform_safety_manual</a>.</p>
+<div class="need_container docutils container" id="SNCB-42789589">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__docs_as_code__m7">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2246,13 +2321,14 @@ safety manuals. See <a class="external_link reference external" href="https://ec
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_detection_sufficient"><span class="needs_label">detection_sufficient: </span><span class="needs_data">NO</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_docs_as_code</span></span></div>
+<div class="line"><span class="needs_detection_sufficient"><span class="needs_label">detection_sufficient: </span><span class="needs_data">NO</span></span></div>
 <div class="line"><span class="needs_safety_affected"><span class="needs_label">safety_affected: </span><span class="needs_data">YES</span></span></div>
 <div class="line"><span class="needs_safety_measures"><span class="needs_label">safety_measures: </span><span class="needs_data">PR review</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">contained by: <span class="parent_needs"><span><a class="reference internal" href="#tool_usecase__docs_as_code__assumptions" title="potential_tool_malfunction__docs_as_code__m7">tool_usecase__docs_as_code__assumptions</a></span></span></div>
-<div class="line">violates: <span class="violates"><span><a class="reference internal" href="requirements.html#tool_req__docs_arch_link_fulfils_aou" title="potential_tool_malfunction__docs_as_code__m7">tool_req__docs_arch_link_fulfils_aou</a>, <a class="reference internal" href="requirements.html#tool_req__docs_req_link_covers_aou" title="potential_tool_malfunction__docs_as_code__m7">tool_req__docs_req_link_covers_aou</a>, <a class="reference internal" href="requirements.html#tool_req__docs_req_types" title="potential_tool_malfunction__docs_as_code__m7">tool_req__docs_req_types</a></span></span></div>
+<div class="line">violates: <span class="violates"><span><a class="reference internal" href="requirements.html#tool_req__docs_arch_link_fulfils_aou" title="potential_tool_malfunction__docs_as_code__m7">tool_req__docs_arch_link_fulfils_aou</a>, <a class="reference internal" href="requirements.html#tool_req__docs_req_link_covers_aou" title="potential_tool_malfunction__docs_as_code__m7">tool_req__docs_req_link_covers_aou</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -2296,7 +2372,7 @@ Confidence (automatic calculation): low.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-008275eb">
+<div class="need_container docutils container" id="SNCB-85c709b1">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_tool_usecase table" id="tool_usecase__docs_as_code__backlinks">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2315,7 +2391,8 @@ Confidence (automatic calculation): low.</p>
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_docs_as_code</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">contains: <span class="parent_needs"><span><a class="reference internal" href="#potential_tool_malfunction__docs_as_code__m8" title="tool_usecase__docs_as_code__backlinks">potential_tool_malfunction__docs_as_code__m8</a></span></span></div>
 <div class="line">belongs to: <span class="belongs_to"><span><a class="reference internal" href="#doc_tool__score_docs_as_code" title="tool_usecase__docs_as_code__backlinks">doc_tool__score_docs_as_code</a></span></span></div>
@@ -2325,8 +2402,8 @@ Confidence (automatic calculation): low.</p>
 <td class="meta" colspan="3"></td>
 </tr>
 <tr class="content row-odd"><td class="content" colspan="6"><p>Generate correct backlinks for links between Needs items to provide
-bi-directional traceability. See <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/general_concepts/score_traceability_concept.html#doc_concept__general_traceability">doc_concept__general_traceability</a>.</p>
-<div class="need_container docutils container" id="SNCB-908aecfb">
+bi-directional traceability. See <a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/general_concepts/score_traceability_concept.html#doc_concept__general_traceability">doc_concept__general_traceability</a>.</p>
+<div class="need_container docutils container" id="SNCB-d9a2c010">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__docs_as_code__m8">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2345,7 +2422,8 @@ bi-directional traceability. See <a class="external_link reference external" hre
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_detection_sufficient"><span class="needs_label">detection_sufficient: </span><span class="needs_data">NO</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_docs_as_code</span></span></div>
+<div class="line"><span class="needs_detection_sufficient"><span class="needs_label">detection_sufficient: </span><span class="needs_data">NO</span></span></div>
 <div class="line"><span class="needs_safety_affected"><span class="needs_label">safety_affected: </span><span class="needs_data">YES</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
@@ -2394,7 +2472,7 @@ Confidence (automatic calculation): low.</p>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-1764c2b2">
+<div class="need_container docutils container" id="SNCB-1b3d60bc">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_tool_usecase table" id="tool_usecase__docs_as_code__generation">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2413,7 +2491,8 @@ Confidence (automatic calculation): low.</p>
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_docs_as_code</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">contains: <span class="parent_needs"><span><a class="reference internal" href="#potential_tool_malfunction__docs_as_code__m9" title="tool_usecase__docs_as_code__generation">potential_tool_malfunction__docs_as_code__m9</a></span></span></div>
 <div class="line">belongs to: <span class="belongs_to"><span><a class="reference internal" href="#doc_tool__score_docs_as_code" title="tool_usecase__docs_as_code__generation">doc_tool__score_docs_as_code</a></span></span></div>
@@ -2423,9 +2502,9 @@ Confidence (automatic calculation): low.</p>
 <td class="meta" colspan="3"></td>
 </tr>
 <tr class="content row-odd"><td class="content" colspan="6"><p>Generate complete and correct HTML apart from the aspects covered by the
-other use cases. See <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/documentation_management/guidance/documentation_process_reqs.html#gd_req__doc_attributes_manual">gd_req__doc_attributes_manual</a> and
-<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/documentation_management/guidance/documentation_process_reqs.html#gd_req__doc_attr_status">gd_req__doc_attr_status</a>.</p>
-<div class="need_container docutils container" id="SNCB-9e6071c4">
+other use cases. See <a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/documentation_management/guidance/documentation_process_reqs.html#gd_req__doc_attributes_manual">gd_req__doc_attributes_manual</a> and
+<a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/documentation_management/guidance/documentation_process_reqs.html#gd_req__doc_attr_status">gd_req__doc_attr_status</a>.</p>
+<div class="need_container docutils container" id="SNCB-05f3641d">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_potential_tool_malfunction table" id="potential_tool_malfunction__docs_as_code__m9">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -2444,7 +2523,8 @@ other use cases. See <a class="external_link reference external" href="https://e
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_safety_affected"><span class="needs_label">safety_affected: </span><span class="needs_data">NO</span></span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_docs_as_code</span></span></div>
+<div class="line"><span class="needs_safety_affected"><span class="needs_label">safety_affected: </span><span class="needs_data">NO</span></span></div>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">contained by: <span class="parent_needs"><span><a class="reference internal" href="#tool_usecase__docs_as_code__generation" title="potential_tool_malfunction__docs_as_code__m9">tool_usecase__docs_as_code__generation</a></span></span></div>
@@ -2525,8 +2605,8 @@ source-controlled inputs and writing generated output.</p>
 <tr class="row-even"><td><p>T1</p></td>
 <td><div class="line-block">
 <div class="line"><strong>Source tampering</strong> — applies to all tool use cases.</div>
-<div class="line">See <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_attr_security">gd_req__req_attr_security</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/architecture_design/guidance/architecture_process_reqs.html#gd_req__arch_attr_security">gd_req__arch_attr_security</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_linkage">gd_req__req_linkage</a>,</div>
-<div class="line"><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_traceability">gd_req__req_traceability</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/architecture_design/guidance/architecture_process_reqs.html#gd_req__arch_linkage_security_trace">gd_req__arch_linkage_security_trace</a>.</div>
+<div class="line">See <a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_attr_security">gd_req__req_attr_security</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/architecture_design/guidance/architecture_process_reqs.html#gd_req__arch_attr_security">gd_req__arch_attr_security</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_linkage">gd_req__req_linkage</a>,</div>
+<div class="line"><a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/requirements_engineering/guidance/requirements_process_reqs.html#gd_req__req_traceability">gd_req__req_traceability</a>, <a class="external_link reference external" href="https://eclipse-score.github.io/process_description/main/process_areas/architecture_design/guidance/architecture_process_reqs.html#gd_req__arch_linkage_security_trace">gd_req__arch_linkage_security_trace</a>.</div>
 </div>
 </td>
 <td><div class="line-block">
@@ -2557,12 +2637,12 @@ source-controlled inputs and writing generated output.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="tooling_verification.html"
+       href="requirements.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Tooling Verification</p>
+        <p class="prev-next-title">Tool Requirements</p>
       </div>
     </a>
     <a class="right-next"
@@ -2604,9 +2684,12 @@ source-controlled inputs and writing generated output.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#report-record">Report record</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#purpose-and-intended-use">Purpose and intended use</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conclusion">Conclusion</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-the-conclusion-is-derived">How the conclusion is derived</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tool-verification-graph">Tool verification graph</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluation-overview">Evaluation overview</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tool-qualification-matrix">Tool qualification matrix</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#verifying-testcases">Verifying testcases</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#not-covered-by-this-report">Not covered by this report</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#details">Details</a></li>

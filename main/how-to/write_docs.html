@@ -31,18 +31,17 @@
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
-    <link rel="stylesheet" type="text/css" href="../_static/css/score.css?v=d7d4a875" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/score.css?v=5737673c" />
     <link rel="stylesheet" type="text/css" href="../_static/css/score_needs.css?v=6a6a7ab0" />
     <link rel="stylesheet" type="text/css" href="../_static/css/score_design.css?v=f381fa98" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/modern.css?v=803738c0" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-needs/modern.css?v=c1bc121d" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -58,8 +57,6 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
     <script src="../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-    <script src="../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-    <script src="../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
     <script src="../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'how-to/write_docs';</script>
     <script>
@@ -72,8 +69,8 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Reference Other Modules" href="other_modules.html" />
-    <link rel="prev" title="Setup" href="setup.html" />
+    <link rel="next" title="Use Documentation Bundles" href="bundles/index.html" />
+    <link rel="prev" title="Set Up Docs-as-Code in a New Project" href="setup.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -411,19 +408,29 @@
 <nav class="bd-docs-nav bd-links"
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
-  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="get_started.html">Getting started</a></li>
-<li class="toctree-l1"><a class="reference internal" href="setup.html">Setup</a></li>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="get_started.html">Build Documentation in an Existing Project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="setup.html">Set Up Docs-as-Code in a New Project</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Write Documentation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="other_modules.html">Reference Other Modules</a></li>
-<li class="toctree-l1"><a class="reference internal" href="cross_module_compatibility.html">Handle Cross-Module Compatibility Findings</a></li>
-<li class="toctree-l1"><a class="reference internal" href="bundles/index.html">How to use bundles</a></li>
-<li class="toctree-l1"><a class="reference internal" href="dashboards_and_quality_gates.html">Build Dashboards and Quality Gates</a></li>
-<li class="toctree-l1"><a class="reference internal" href="source_to_doc_links.html">Reference Docs in Source Code</a></li>
-<li class="toctree-l1"><a class="reference internal" href="test_to_doc_links.html">Reference Docs in Tests</a></li>
-<li class="toctree-l1"><a class="reference internal" href="perform_tool_verification.html">How to Apply the SCORE Tool Management Process</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Integrate and extend documentation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="bundles/index.html">Use Documentation Bundles</a></li>
 <li class="toctree-l1"><a class="reference internal" href="generated_docs.html">Integrate Generated Documentation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="add_extensions.html">Add Extensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other_modules.html">Reference Documentation from Other Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cross_module_compatibility.html">Handle Cross-Module Compatibility Findings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="add_extensions.html">Add Sphinx Extensions</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Traceability and quality checks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="source_to_doc_links.html">Link Source Code to Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="test_to_doc_links.html">Link Tests to Requirements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dashboards_and_quality_gates.html">Build Dashboards and Quality Gates</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Tool verification</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="perform_tool_verification.html">How to Apply the SCORE Tool Management Process</a></li>
 </ul>
 </div>
 </nav></div>
@@ -529,8 +536,10 @@ The scope of allowed behaviour in Docs-As-Code for needextend is limited as we d
 <p>For further documentation on needextends please <a class="reference external" href="https://sphinx-needs.readthedocs.io/en/latest/directives/needextend.html">look here</a></p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Needextends may only modify needs in the current document. Add <cite>c.this_doc()</cite>
-to the filter string of the needextend as shown in the examples above.</p>
+<p>Needextends may only modify Needs in the current document.
+Include <code class="docutils literal notranslate"><span class="pre">c.this_doc()</span></code> in each filter, as in the examples above. Within a
+needextend filter, <code class="docutils literal notranslate"><span class="pre">needs</span></code> contains only the Needs from that document. A direct
+Need ID must also belong to that document.</p>
 </div>
 </section>
 <section id="requirement-id-feature-part">
@@ -543,6 +552,8 @@ so that IDs stay meaningful and traceable as the project evolves.</p>
 <li><p>A segment of the feature part (split on <code class="docutils literal notranslate"><span class="pre">_</span></code> and <code class="docutils literal notranslate"><span class="pre">-</span></code>) appears in the document’s directory path</p></li>
 <li><p>The initials of the feature part’s segments appear in the document’s directory path</p></li>
 <li><p>The feature part contains a string explicitly allowed via <code class="docutils literal notranslate"><span class="pre">required_in_id</span></code> in <code class="docutils literal notranslate"><span class="pre">conf.py</span></code></p></li>
+<li><p>The feature part contains the name of the Bazel module that declares the document’s <code class="docutils literal notranslate"><span class="pre">docs_bundle</span></code>, without its first prefix.
+The IDs of a bundle from <code class="docutils literal notranslate"><span class="pre">score_baselibs</span></code> may contain <code class="docutils literal notranslate"><span class="pre">baselibs</span></code> in any documentation build that mounts it.</p></li>
 </ul>
 <p><strong>Examples</strong> — given a requirement in <code class="docutils literal notranslate"><span class="pre">internals/safety/fmea/requirements.rst</span></code>:</p>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -603,15 +614,15 @@ so that IDs stay meaningful and traceable as the project evolves.</p>
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Setup</p>
+        <p class="prev-next-title">Set Up Docs-as-Code in a New Project</p>
       </div>
     </a>
     <a class="right-next"
-       href="other_modules.html"
+       href="bundles/index.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Reference Other Modules</p>
+        <p class="prev-next-title">Use Documentation Bundles</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

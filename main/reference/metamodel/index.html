@@ -31,18 +31,17 @@
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
-    <link rel="stylesheet" type="text/css" href="../../_static/css/score.css?v=d7d4a875" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/score.css?v=5737673c" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/score_needs.css?v=6a6a7ab0" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/score_design.css?v=f381fa98" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/modern.css?v=803738c0" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/modern.css?v=c1bc121d" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -58,8 +57,6 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
     <script src="../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-    <script src="../../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-    <script src="../../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
     <script src="../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
     <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
     <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs";
@@ -436,7 +433,7 @@ window.runMermaid = runMermaid;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Concepts" href="../../concepts/index.html" />
-    <link rel="prev" title="Bazel macro: docs" href="../bazel_macros.html" />
+    <link rel="prev" title="Static analysis report" href="../static_analysis_report.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -777,6 +774,7 @@ window.runMermaid = runMermaid;</script>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../commands.html">Commands</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../bazel_macros.html">Bazel macro: <code class="docutils literal notranslate"><span class="pre">docs</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../static_analysis_report.html">Static analysis report</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Metamodel</a></li>
 </ul>
 </div>
@@ -858,6 +856,7 @@ class aou_req {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -869,6 +868,7 @@ class assertion {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -880,6 +880,7 @@ class comp {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -891,6 +892,7 @@ class comp_arc_dyn {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -902,6 +904,7 @@ class comp_arc_sta {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -915,6 +918,7 @@ class comp_req {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -932,6 +936,7 @@ class comp_saf_dfa {
   +status
   +sufficient
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +mitigation_issue [optional]*
@@ -947,6 +952,7 @@ class comp_saf_fmea {
   +status
   +sufficient
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +failure_root_cause [optional]*
@@ -963,6 +969,7 @@ class comp_sec_ana {
   +threat_effect
   +threat_scenario_id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +mitigation_issue [optional]*
@@ -975,6 +982,7 @@ class comp_sec_threat {
   +status
   +threat_id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -986,6 +994,7 @@ class dec_rec {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +consequences [optional]*
@@ -997,6 +1006,7 @@ class doc_concept {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -1006,6 +1016,7 @@ class doc_getstrt {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -1019,6 +1030,7 @@ class doc_tool {
   +version
   +approver [optional]*
   +author [optional]*
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +reviewer [optional]*
@@ -1035,6 +1047,7 @@ class document {
   +version
   +approver [optional]*
   +author [optional]*
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +report_version [optional]*
@@ -1048,6 +1061,7 @@ class feat {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -1059,6 +1073,7 @@ class feat_arc_dyn {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -1070,6 +1085,7 @@ class feat_arc_sta {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -1084,6 +1100,7 @@ class feat_req {
   +status
   +valid_from
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -1100,6 +1117,7 @@ class feat_saf_dfa {
   +status
   +sufficient
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +mitigation_issue [optional]*
@@ -1115,6 +1133,7 @@ class feat_saf_fmea {
   +status
   +sufficient
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +failure_root_cause [optional]*
@@ -1131,6 +1150,7 @@ class feat_sec_ana {
   +threat_effect
   +threat_scenario_id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +mitigation_issue [optional]*
@@ -1143,6 +1163,7 @@ class feat_sec_threat {
   +status
   +threat_id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -1152,6 +1173,7 @@ class gd_chklst {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -1161,6 +1183,7 @@ class gd_guidl {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -1170,6 +1193,7 @@ class gd_method {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -1179,6 +1203,7 @@ class gd_req {
   +content
   +id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -1188,6 +1213,7 @@ class gd_temp {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -1199,6 +1225,7 @@ class logic_arc_int {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -1210,6 +1237,7 @@ class logic_arc_int_op {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -1217,10 +1245,11 @@ class logic_arc_int_op {
 }
 class mod {
   +id
+  +maturity
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
-  +maturity [optional]*
   +safety [optional]*
   +security [optional]*
   +source_code_link [optional]*
@@ -1235,6 +1264,7 @@ class mod_ver_report {
   +verification_method
   +version
   +applies_to_module_version [optional]*
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +branch_coverage_percent [optional]*
@@ -1246,6 +1276,7 @@ class mod_ver_report {
 class mod_view_dyn {
   +id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -1254,6 +1285,7 @@ class mod_view_dyn {
 class mod_view_sta {
   +id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -1267,6 +1299,7 @@ class plat_saf_dfa {
   +status
   +sufficient
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +mitigation_issue [optional]*
@@ -1282,6 +1315,7 @@ class plat_sec_ana {
   +threat_effect
   +threat_scenario_id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +mitigation_issue [optional]*
@@ -1294,6 +1328,7 @@ class plat_sec_threat {
   +status
   +threat_id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -1303,6 +1338,7 @@ class potential_tool_malfunction {
   +id
   +safety_affected
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +detection_sufficient [optional]*
@@ -1317,6 +1353,7 @@ class real_arc_int {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -1328,6 +1365,7 @@ class real_arc_int_op {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -1340,6 +1378,7 @@ class review_header {
   +reviewers
   +template
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -1348,6 +1387,7 @@ class review_header {
 class role {
   +id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -1357,6 +1397,7 @@ class std_req {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -1366,6 +1407,7 @@ class std_wp {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -1380,6 +1422,7 @@ class stkh_req {
   +status
   +valid_from
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -1392,6 +1435,7 @@ class tenet {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -1400,6 +1444,7 @@ class tenet {
 class testcase {
   +id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +derivation_technique [optional]*
@@ -1416,6 +1461,7 @@ class tool_req {
   +content
   +id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -1432,6 +1478,7 @@ class tool_req {
 class tool_usecase {
   +id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -1441,6 +1488,7 @@ class tsf {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -1450,6 +1498,7 @@ class workflow {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -1459,6 +1508,7 @@ class workproduct {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -1532,7 +1582,7 @@ mod_ver_report ..&gt; workproduct : realizes
 mod_view_dyn ..&gt; mod : belongs_to
 mod_view_sta ..&gt; mod : belongs_to
 mod_view_sta ..&gt; comp : includes
-plat_saf_dfa --&gt; feat_arc_sta : violates
+plat_saf_dfa --&gt; feat : violates
 plat_saf_dfa ..&gt; stkh_req : mitigated_by
 plat_saf_dfa ..&gt; aou_req : mitigated_by
 plat_sec_ana ..&gt; feat_req : mitigated_by
@@ -1764,6 +1814,7 @@ class aou_req {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -1777,6 +1828,7 @@ class comp {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -1790,6 +1842,7 @@ class comp_req {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -1807,6 +1860,7 @@ class comp_saf_dfa {
   +status
   +sufficient
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +mitigation_issue [optional]*
@@ -1822,6 +1876,7 @@ class comp_saf_fmea {
   +status
   +sufficient
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +failure_root_cause [optional]*
@@ -1838,6 +1893,7 @@ class comp_sec_ana {
   +threat_effect
   +threat_scenario_id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +mitigation_issue [optional]*
@@ -1850,6 +1906,7 @@ class feat_arc_sta {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -1864,6 +1921,7 @@ class feat_req {
   +status
   +valid_from
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -1880,6 +1938,7 @@ class feat_saf_dfa {
   +status
   +sufficient
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +mitigation_issue [optional]*
@@ -1895,6 +1954,7 @@ class feat_saf_fmea {
   +status
   +sufficient
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +failure_root_cause [optional]*
@@ -1911,6 +1971,7 @@ class feat_sec_ana {
   +threat_effect
   +threat_scenario_id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +mitigation_issue [optional]*
@@ -1925,6 +1986,7 @@ class plat_saf_dfa {
   +status
   +sufficient
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +mitigation_issue [optional]*
@@ -1940,6 +2002,7 @@ class plat_sec_ana {
   +threat_effect
   +threat_scenario_id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +mitigation_issue [optional]*
@@ -2025,26 +2088,30 @@ click plat_sec_ana href &quot;#plat-sec-ana&quot; &quot;Open plat_sec_ana detail
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">hash</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testcovered</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^(YES|NO)$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -2068,6 +2135,7 @@ class assertion {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -2100,18 +2168,22 @@ click assertion href &quot;#assertion&quot; &quot;Open assertion details&quot;
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -2155,6 +2227,7 @@ class aou_req {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -2168,6 +2241,7 @@ class comp {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -2179,6 +2253,7 @@ class comp_arc_dyn {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -2190,6 +2265,7 @@ class comp_arc_sta {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -2203,6 +2279,7 @@ class comp_req {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -2220,6 +2297,7 @@ class document {
   +version
   +approver [optional]*
   +author [optional]*
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +report_version [optional]*
@@ -2233,6 +2311,7 @@ class feat {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -2244,6 +2323,7 @@ class logic_arc_int {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -2251,10 +2331,11 @@ class logic_arc_int {
 }
 class mod {
   +id
+  +maturity
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
-  +maturity [optional]*
   +safety [optional]*
   +security [optional]*
   +source_code_link [optional]*
@@ -2264,6 +2345,7 @@ class mod {
 class mod_view_sta {
   +id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -2275,6 +2357,7 @@ class real_arc_int_op {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -2347,18 +2430,22 @@ click real_arc_int_op href &quot;#real-arc-int-op&quot; &quot;Open real_arc_int_
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -2416,6 +2503,7 @@ class comp {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -2427,6 +2515,7 @@ class comp_arc_dyn {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -2440,6 +2529,7 @@ class comp_req {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -2457,6 +2547,7 @@ class comp_saf_fmea {
   +status
   +sufficient
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +failure_root_cause [optional]*
@@ -2509,18 +2600,22 @@ click comp_saf_fmea href &quot;#comp-saf-fmea&quot; &quot;Open comp_saf_fmea det
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -2566,6 +2661,7 @@ class comp {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -2577,6 +2673,7 @@ class comp_arc_sta {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -2590,6 +2687,7 @@ class comp_req {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -2607,6 +2705,7 @@ class comp_saf_dfa {
   +status
   +sufficient
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +mitigation_issue [optional]*
@@ -2622,6 +2721,7 @@ class comp_saf_fmea {
   +status
   +sufficient
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +failure_root_cause [optional]*
@@ -2636,6 +2736,7 @@ class logic_arc_int {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -2647,6 +2748,7 @@ class real_arc_int_op {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -2705,18 +2807,22 @@ click real_arc_int_op href &quot;#real-arc-int-op&quot; &quot;Open real_arc_int_
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -2768,6 +2874,7 @@ class aou_req {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -2781,6 +2888,7 @@ class comp {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -2792,6 +2900,7 @@ class comp_arc_dyn {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -2803,6 +2912,7 @@ class comp_arc_sta {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -2816,6 +2926,7 @@ class comp_req {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -2833,6 +2944,7 @@ class comp_saf_dfa {
   +status
   +sufficient
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +mitigation_issue [optional]*
@@ -2848,6 +2960,7 @@ class comp_saf_fmea {
   +status
   +sufficient
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +failure_root_cause [optional]*
@@ -2864,6 +2977,7 @@ class comp_sec_ana {
   +threat_effect
   +threat_scenario_id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +mitigation_issue [optional]*
@@ -2879,6 +2993,7 @@ class feat_req {
   +status
   +valid_from
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -2894,6 +3009,7 @@ class real_arc_int {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -2903,6 +3019,7 @@ class tool_req {
   +content
   +id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -2989,34 +3106,38 @@ click tool_req href &quot;#tool-req&quot; &quot;Open tool_req details&quot;
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">hash</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testcovered</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^(YES|NO)$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">valid_from</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^v(0|[1-9]\d*)\.(0|[1-9]\d*)(\.(0|[1-9]\d*))?$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">valid_until</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^v(0|[1-9]\d*)\.(0|[1-9]\d*)(\.(0|[1-9]\d*))?$</span></code></p></td>
 </tr>
@@ -3068,6 +3189,7 @@ class aou_req {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -3081,6 +3203,7 @@ class comp_arc_sta {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -3094,6 +3217,7 @@ class comp_req {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -3111,6 +3235,7 @@ class comp_saf_dfa {
   +status
   +sufficient
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +mitigation_issue [optional]*
@@ -3159,7 +3284,7 @@ click comp_saf_dfa href &quot;#comp-saf-dfa&quot; &quot;Open comp_saf_dfa detail
 </tr>
 <tr class="row-even"><td><p>Mandatory</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">status</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">^(valid|invalid)$</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^(draft|valid|invalid)$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Mandatory</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">sufficient</span></code></p></td>
@@ -3170,26 +3295,30 @@ click comp_saf_dfa href &quot;#comp-saf-dfa&quot; &quot;Open comp_saf_dfa detail
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">mitigation_issue</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github\.com/[^/]+/[^/]+/issues/\d+$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">safety_relevant</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^(yes|no)$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -3237,6 +3366,7 @@ class aou_req {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -3250,6 +3380,7 @@ class comp_arc_dyn {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -3261,6 +3392,7 @@ class comp_arc_sta {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -3274,6 +3406,7 @@ class comp_req {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -3291,6 +3424,7 @@ class comp_saf_fmea {
   +status
   +sufficient
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +failure_root_cause [optional]*
@@ -3343,7 +3477,7 @@ click comp_saf_fmea href &quot;#comp-saf-fmea&quot; &quot;Open comp_saf_fmea det
 </tr>
 <tr class="row-even"><td><p>Mandatory</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">status</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">^(valid|invalid)$</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^(draft|valid|invalid)$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Mandatory</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">sufficient</span></code></p></td>
@@ -3354,30 +3488,34 @@ click comp_saf_fmea href &quot;#comp-saf-fmea&quot; &quot;Open comp_saf_fmea det
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">failure_root_cause</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^[\s\S]+$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">mitigation_issue</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github\.com/[^/]+/[^/]+/issues/\d+$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">safety_relevant</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^(yes|no)$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -3425,6 +3563,7 @@ class aou_req {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -3440,6 +3579,7 @@ class comp_req {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -3457,6 +3597,7 @@ class comp_sec_ana {
   +threat_effect
   +threat_scenario_id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +mitigation_issue [optional]*
@@ -3512,22 +3653,26 @@ click comp_sec_ana href &quot;#comp-sec-ana&quot; &quot;Open comp_sec_ana detail
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">mitigation_issue</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github\.com/[^/]+/[^/]+/issues/\d+$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -3569,6 +3714,7 @@ class comp_sec_threat {
   +status
   +threat_id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -3609,18 +3755,22 @@ click comp_sec_threat href &quot;#comp-sec-threat&quot; &quot;Open comp_sec_thre
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -3646,6 +3796,7 @@ class dec_rec {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +consequences [optional]*
@@ -3688,26 +3839,30 @@ click dec_rec href &quot;#dec-rec&quot; &quot;Open dec_rec details&quot;
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">consequences</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">tracking</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github\.com/[^/]+/[^/]+/issues/\d+$</span></code></p></td>
 </tr>
@@ -3747,6 +3902,7 @@ class doc_concept {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -3756,6 +3912,7 @@ class workflow {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -3791,18 +3948,22 @@ click workflow href &quot;#workflow&quot; &quot;Open workflow details&quot;
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -3826,6 +3987,7 @@ class doc_getstrt {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -3835,6 +3997,7 @@ class workflow {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -3870,18 +4033,22 @@ click workflow href &quot;#workflow&quot; &quot;Open workflow details&quot;
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -3909,6 +4076,7 @@ class doc_tool {
   +version
   +approver [optional]*
   +author [optional]*
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +reviewer [optional]*
@@ -3920,6 +4088,7 @@ class doc_tool {
 class tool_usecase {
   +id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -3929,6 +4098,7 @@ class workproduct {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -3983,30 +4153,34 @@ click workproduct href &quot;#workproduct&quot; &quot;Open workproduct details&q
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">reviewer</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">safety_affected</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^(YES|NO)$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">tcl</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^(LOW|HIGH)$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -4048,6 +4222,7 @@ class comp {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -4061,6 +4236,7 @@ class document {
   +version
   +approver [optional]*
   +author [optional]*
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +report_version [optional]*
@@ -4074,6 +4250,7 @@ class feat {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -4081,10 +4258,11 @@ class feat {
 }
 class mod {
   +id
+  +maturity
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
-  +maturity [optional]*
   +safety [optional]*
   +security [optional]*
   +source_code_link [optional]*
@@ -4095,6 +4273,7 @@ class workproduct {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -4155,26 +4334,30 @@ click workproduct href &quot;#workproduct&quot; &quot;Open workproduct details&q
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">report_version</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^v(0|[1-9]\d*)\.(0|[1-9]\d*)(\.(0|[1-9]\d*))?$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">reviewer</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -4220,6 +4403,7 @@ class comp {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -4233,6 +4417,7 @@ class document {
   +version
   +approver [optional]*
   +author [optional]*
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +report_version [optional]*
@@ -4246,6 +4431,7 @@ class feat {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -4257,6 +4443,7 @@ class feat_arc_dyn {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -4268,6 +4455,7 @@ class feat_arc_sta {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -4282,6 +4470,7 @@ class feat_req {
   +status
   +valid_from
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -4296,6 +4485,7 @@ class logic_arc_int {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -4307,8 +4497,25 @@ class logic_arc_int_op {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
+  +source_code_link [optional]*
+  +testlink [optional]*
+}
+class plat_saf_dfa {
+  +content
+  +failure_effect
+  +failure_id
+  +id
+  +status
+  +sufficient
+  +version
+  +bazel_module [optional]*
+  +bazel_target [optional]*
+  +bazel_type [optional]*
+  +mitigation_issue [optional]*
+  +safety_relevant [optional]*
   +source_code_link [optional]*
   +testlink [optional]*
 }
@@ -4322,12 +4529,14 @@ feat_arc_dyn --&gt; feat : belongs_to
 feat_arc_sta --&gt; feat : belongs_to
 feat_req --&gt; feat : satisfied_by
 logic_arc_int --&gt; feat : included_by
+plat_saf_dfa --&gt; feat : violates
 style comp fill:#D5E8D4,stroke:#666,color:#000
 style feat_arc_dyn fill:#FFF2CC,stroke:#666,color:#000
 style feat_arc_sta fill:#FFF2CC,stroke:#666,color:#000
 style feat_req fill:#FFF2CC,stroke:#666,color:#000
 style logic_arc_int fill:#FFF2CC,stroke:#666,color:#000
 style logic_arc_int_op fill:#FFF2CC,stroke:#666,color:#000
+style plat_saf_dfa fill:#DAE8FC,stroke:#666,color:#000
 style feat fill:#FFF2CC,stroke:#000,stroke-width:3px,color:#000
 click comp href &quot;#comp&quot; &quot;Open comp details&quot;
 click document href &quot;#document&quot; &quot;Open document details&quot;
@@ -4337,6 +4546,7 @@ click feat_arc_sta href &quot;#feat-arc-sta&quot; &quot;Open feat_arc_sta detail
 click feat_req href &quot;#feat-req&quot; &quot;Open feat_req details&quot;
 click logic_arc_int href &quot;#logic-arc-int&quot; &quot;Open logic_arc_int details&quot;
 click logic_arc_int_op href &quot;#logic-arc-int-op&quot; &quot;Open logic_arc_int_op details&quot;
+click plat_saf_dfa href &quot;#plat-saf-dfa&quot; &quot;Open plat_saf_dfa details&quot;
     </pre><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text">Options and Links</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
@@ -4370,18 +4580,22 @@ click logic_arc_int_op href &quot;#logic-arc-int-op&quot; &quot;Open logic_arc_i
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -4427,6 +4641,7 @@ class feat {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -4438,6 +4653,7 @@ class feat_arc_dyn {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -4452,6 +4668,7 @@ class feat_req {
   +status
   +valid_from
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -4468,6 +4685,7 @@ class feat_saf_fmea {
   +status
   +sufficient
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +failure_root_cause [optional]*
@@ -4520,18 +4738,22 @@ click feat_saf_fmea href &quot;#feat-saf-fmea&quot; &quot;Open feat_saf_fmea det
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -4579,6 +4801,7 @@ class aou_req {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -4592,6 +4815,7 @@ class feat {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -4603,6 +4827,7 @@ class feat_arc_sta {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -4617,6 +4842,7 @@ class feat_req {
   +status
   +valid_from
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -4633,6 +4859,7 @@ class feat_saf_dfa {
   +status
   +sufficient
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +mitigation_issue [optional]*
@@ -4648,6 +4875,7 @@ class feat_saf_fmea {
   +status
   +sufficient
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +failure_root_cause [optional]*
@@ -4662,6 +4890,7 @@ class logic_arc_int {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -4673,23 +4902,9 @@ class logic_arc_int_op {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
-  +source_code_link [optional]*
-  +testlink [optional]*
-}
-class plat_saf_dfa {
-  +content
-  +failure_effect
-  +failure_id
-  +id
-  +status
-  +sufficient
-  +version
-  +bazel_target [optional]*
-  +bazel_type [optional]*
-  +mitigation_issue [optional]*
-  +safety_relevant [optional]*
   +source_code_link [optional]*
   +testlink [optional]*
 }
@@ -4700,7 +4915,6 @@ feat_arc_sta ..&gt; feat_req : fulfils
 feat_arc_sta ..&gt; aou_req : fulfils
 feat_saf_dfa --&gt; feat_arc_sta : violates
 feat_saf_fmea --&gt; feat_arc_sta : violates
-plat_saf_dfa --&gt; feat_arc_sta : violates
 style aou_req fill:#FCFCFC,stroke:#666,color:#000
 style feat fill:#FFF2CC,stroke:#666,color:#000
 style feat_req fill:#FFF2CC,stroke:#666,color:#000
@@ -4708,7 +4922,6 @@ style feat_saf_dfa fill:#FFF2CC,stroke:#666,color:#000
 style feat_saf_fmea fill:#FFF2CC,stroke:#666,color:#000
 style logic_arc_int fill:#FFF2CC,stroke:#666,color:#000
 style logic_arc_int_op fill:#FFF2CC,stroke:#666,color:#000
-style plat_saf_dfa fill:#DAE8FC,stroke:#666,color:#000
 style feat_arc_sta fill:#FFF2CC,stroke:#000,stroke-width:3px,color:#000
 click aou_req href &quot;#aou-req&quot; &quot;Open aou_req details&quot;
 click feat href &quot;#feat&quot; &quot;Open feat details&quot;
@@ -4718,7 +4931,6 @@ click feat_saf_dfa href &quot;#feat-saf-dfa&quot; &quot;Open feat_saf_dfa detail
 click feat_saf_fmea href &quot;#feat-saf-fmea&quot; &quot;Open feat_saf_fmea details&quot;
 click logic_arc_int href &quot;#logic-arc-int&quot; &quot;Open logic_arc_int details&quot;
 click logic_arc_int_op href &quot;#logic-arc-int-op&quot; &quot;Open logic_arc_int_op details&quot;
-click plat_saf_dfa href &quot;#plat-saf-dfa&quot; &quot;Open plat_saf_dfa details&quot;
     </pre><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text">Options and Links</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
@@ -4752,18 +4964,22 @@ click plat_saf_dfa href &quot;#plat-saf-dfa&quot; &quot;Open plat_saf_dfa detail
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -4815,6 +5031,7 @@ class aou_req {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -4830,6 +5047,7 @@ class comp_req {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -4845,6 +5063,7 @@ class feat {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -4856,6 +5075,7 @@ class feat_arc_dyn {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -4867,6 +5087,7 @@ class feat_arc_sta {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -4881,6 +5102,7 @@ class feat_req {
   +status
   +valid_from
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -4897,6 +5119,7 @@ class feat_saf_dfa {
   +status
   +sufficient
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +mitigation_issue [optional]*
@@ -4912,6 +5135,7 @@ class feat_saf_fmea {
   +status
   +sufficient
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +failure_root_cause [optional]*
@@ -4928,6 +5152,7 @@ class feat_sec_ana {
   +threat_effect
   +threat_scenario_id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +mitigation_issue [optional]*
@@ -4940,6 +5165,7 @@ class logic_arc_int {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -4953,6 +5179,7 @@ class plat_sec_ana {
   +threat_effect
   +threat_scenario_id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +mitigation_issue [optional]*
@@ -4968,6 +5195,7 @@ class stkh_req {
   +status
   +valid_from
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -4980,6 +5208,7 @@ class tool_req {
   +content
   +id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -5076,30 +5305,34 @@ click tool_req href &quot;#tool-req&quot; &quot;Open tool_req details&quot;
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">hash</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testcovered</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^(YES|NO)$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">valid_until</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^v(0|[1-9]\d*)\.(0|[1-9]\d*)(\.(0|[1-9]\d*))?$</span></code></p></td>
 </tr>
@@ -5151,6 +5384,7 @@ class aou_req {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -5164,6 +5398,7 @@ class feat_arc_sta {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -5178,6 +5413,7 @@ class feat_req {
   +status
   +valid_from
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -5194,6 +5430,7 @@ class feat_saf_dfa {
   +status
   +sufficient
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +mitigation_issue [optional]*
@@ -5242,7 +5479,7 @@ click feat_saf_dfa href &quot;#feat-saf-dfa&quot; &quot;Open feat_saf_dfa detail
 </tr>
 <tr class="row-even"><td><p>Mandatory</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">status</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">^(valid|invalid)$</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^(draft|valid|invalid)$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Mandatory</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">sufficient</span></code></p></td>
@@ -5253,26 +5490,30 @@ click feat_saf_dfa href &quot;#feat-saf-dfa&quot; &quot;Open feat_saf_dfa detail
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">mitigation_issue</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github\.com/[^/]+/[^/]+/issues/\d+$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">safety_relevant</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^(yes|no)$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -5320,6 +5561,7 @@ class aou_req {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -5333,6 +5575,7 @@ class feat_arc_dyn {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -5344,6 +5587,7 @@ class feat_arc_sta {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -5358,6 +5602,7 @@ class feat_req {
   +status
   +valid_from
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -5374,6 +5619,7 @@ class feat_saf_fmea {
   +status
   +sufficient
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +failure_root_cause [optional]*
@@ -5426,7 +5672,7 @@ click feat_saf_fmea href &quot;#feat-saf-fmea&quot; &quot;Open feat_saf_fmea det
 </tr>
 <tr class="row-even"><td><p>Mandatory</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">status</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">^(valid|invalid)$</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^(draft|valid|invalid)$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Mandatory</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">sufficient</span></code></p></td>
@@ -5437,30 +5683,34 @@ click feat_saf_fmea href &quot;#feat-saf-fmea&quot; &quot;Open feat_saf_fmea det
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">failure_root_cause</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^[\s\S]+$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">mitigation_issue</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github\.com/[^/]+/[^/]+/issues/\d+$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">safety_relevant</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^(yes|no)$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -5508,6 +5758,7 @@ class aou_req {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -5524,6 +5775,7 @@ class feat_req {
   +status
   +valid_from
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -5540,6 +5792,7 @@ class feat_sec_ana {
   +threat_effect
   +threat_scenario_id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +mitigation_issue [optional]*
@@ -5595,22 +5848,26 @@ click feat_sec_ana href &quot;#feat-sec-ana&quot; &quot;Open feat_sec_ana detail
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">mitigation_issue</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github\.com/[^/]+/[^/]+/issues/\d+$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -5652,6 +5909,7 @@ class feat_sec_threat {
   +status
   +threat_id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -5692,18 +5950,22 @@ click feat_sec_threat href &quot;#feat-sec-threat&quot; &quot;Open feat_sec_thre
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -5727,6 +5989,7 @@ class gd_chklst {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -5736,6 +5999,7 @@ class std_req {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -5745,6 +6009,7 @@ class workflow {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -5783,18 +6048,22 @@ click workflow href &quot;#workflow&quot; &quot;Open workflow details&quot;
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -5834,6 +6103,7 @@ class gd_guidl {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -5843,6 +6113,7 @@ class std_req {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -5852,6 +6123,7 @@ class workflow {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -5890,18 +6162,22 @@ click workflow href &quot;#workflow&quot; &quot;Open workflow details&quot;
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -5941,6 +6217,7 @@ class gd_method {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -5950,6 +6227,7 @@ class std_req {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -5959,6 +6237,7 @@ class workflow {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -5997,18 +6276,22 @@ click workflow href &quot;#workflow&quot; &quot;Open workflow details&quot;
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -6048,6 +6331,7 @@ class gd_req {
   +content
   +id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -6057,6 +6341,7 @@ class std_req {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -6066,6 +6351,7 @@ class tool_req {
   +content
   +id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -6083,6 +6369,7 @@ class workflow {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -6125,18 +6412,22 @@ click workflow href &quot;#workflow&quot; &quot;Open workflow details&quot;
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -6180,6 +6471,7 @@ class gd_temp {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -6189,6 +6481,7 @@ class std_req {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -6198,6 +6491,7 @@ class workflow {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -6236,18 +6530,22 @@ click workflow href &quot;#workflow&quot; &quot;Open workflow details&quot;
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -6289,6 +6587,7 @@ class comp {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -6300,6 +6599,7 @@ class comp_arc_sta {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -6311,6 +6611,7 @@ class feat {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -6322,6 +6623,7 @@ class feat_arc_sta {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -6336,6 +6638,7 @@ class feat_req {
   +status
   +valid_from
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -6350,6 +6653,7 @@ class logic_arc_int {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -6361,6 +6665,7 @@ class logic_arc_int_op {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -6422,18 +6727,22 @@ click logic_arc_int_op href &quot;#logic-arc-int-op&quot; &quot;Open logic_arc_i
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -6479,6 +6788,7 @@ class feat {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -6490,6 +6800,7 @@ class feat_arc_sta {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -6501,6 +6812,7 @@ class logic_arc_int {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -6512,6 +6824,7 @@ class logic_arc_int_op {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -6523,6 +6836,7 @@ class real_arc_int_op {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -6576,18 +6890,22 @@ click real_arc_int_op href &quot;#real-arc-int-op&quot; &quot;Open real_arc_int_
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -6629,6 +6947,7 @@ class comp {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -6642,6 +6961,7 @@ class document {
   +version
   +approver [optional]*
   +author [optional]*
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +report_version [optional]*
@@ -6651,10 +6971,11 @@ class document {
 }
 class mod {
   +id
+  +maturity
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
-  +maturity [optional]*
   +safety [optional]*
   +security [optional]*
   +source_code_link [optional]*
@@ -6669,6 +6990,7 @@ class mod_ver_report {
   +verification_method
   +version
   +applies_to_module_version [optional]*
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +branch_coverage_percent [optional]*
@@ -6680,6 +7002,7 @@ class mod_ver_report {
 class mod_view_dyn {
   +id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -6688,6 +7011,7 @@ class mod_view_dyn {
 class mod_view_sta {
   +id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -6725,8 +7049,16 @@ click mod_view_sta href &quot;#mod-view-sta&quot; &quot;Open mod_view_sta detail
 <td><p><code class="docutils literal notranslate"><span class="pre">^mod__[0-9a-z_]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Mandatory</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">maturity</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^(experimental|preview|release)$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Mandatory</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">version</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
@@ -6737,26 +7069,22 @@ click mod_view_sta href &quot;#mod-view-sta&quot; &quot;Open mod_view_sta detail
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Optional</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">maturity</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">^(preview|experimental|release)$</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">safety</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^(QM|ASIL_B)$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">security</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^(YES|NO)$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">status</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^(valid|invalid|valid_inspected)$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -6794,10 +7122,11 @@ classDiagram
   direction BT
 class mod {
   +id
+  +maturity
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
-  +maturity [optional]*
   +safety [optional]*
   +security [optional]*
   +source_code_link [optional]*
@@ -6812,6 +7141,7 @@ class mod_ver_report {
   +verification_method
   +version
   +applies_to_module_version [optional]*
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +branch_coverage_percent [optional]*
@@ -6824,6 +7154,7 @@ class workproduct {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -6878,30 +7209,34 @@ click workproduct href &quot;#workproduct&quot; &quot;Open workproduct details&q
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">branch_coverage_percent</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^(100|[1-9]?[0-9])$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">line_coverage_percent</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^(100|[1-9]?[0-9])$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">requirements_tests_completely_passed_percent</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^(100|[1-9]?[0-9])$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -6955,10 +7290,11 @@ classDiagram
   direction BT
 class mod {
   +id
+  +maturity
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
-  +maturity [optional]*
   +safety [optional]*
   +security [optional]*
   +source_code_link [optional]*
@@ -6968,6 +7304,7 @@ class mod {
 class mod_view_dyn {
   +id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -6999,18 +7336,22 @@ click mod_view_dyn href &quot;#mod-view-dyn&quot; &quot;Open mod_view_dyn detail
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -7052,6 +7393,7 @@ class comp {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -7059,10 +7401,11 @@ class comp {
 }
 class mod {
   +id
+  +maturity
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
-  +maturity [optional]*
   +safety [optional]*
   +security [optional]*
   +source_code_link [optional]*
@@ -7072,6 +7415,7 @@ class mod {
 class mod_view_sta {
   +id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -7106,18 +7450,22 @@ click mod_view_sta href &quot;#mod-view-sta&quot; &quot;Open mod_view_sta detail
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -7165,6 +7513,7 @@ class aou_req {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -7172,12 +7521,13 @@ class aou_req {
   +testcovered [optional]*
   +testlink [optional]*
 }
-class feat_arc_sta {
+class feat {
   +id
   +safety
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -7191,6 +7541,7 @@ class plat_saf_dfa {
   +status
   +sufficient
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +mitigation_issue [optional]*
@@ -7207,6 +7558,7 @@ class stkh_req {
   +status
   +valid_from
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -7215,15 +7567,15 @@ class stkh_req {
   +testlink [optional]*
   +valid_until [optional]*
 }
-plat_saf_dfa --&gt; feat_arc_sta : violates
+plat_saf_dfa --&gt; feat : violates
 plat_saf_dfa ..&gt; stkh_req : mitigated_by
 plat_saf_dfa ..&gt; aou_req : mitigated_by
 style aou_req fill:#FCFCFC,stroke:#666,color:#000
-style feat_arc_sta fill:#FFF2CC,stroke:#666,color:#000
+style feat fill:#FFF2CC,stroke:#666,color:#000
 style stkh_req fill:#DAE8FC,stroke:#666,color:#000
 style plat_saf_dfa fill:#DAE8FC,stroke:#000,stroke-width:3px,color:#000
 click aou_req href &quot;#aou-req&quot; &quot;Open aou_req details&quot;
-click feat_arc_sta href &quot;#feat-arc-sta&quot; &quot;Open feat_arc_sta details&quot;
+click feat href &quot;#feat&quot; &quot;Open feat details&quot;
 click plat_saf_dfa href &quot;#plat-saf-dfa&quot; &quot;Open plat_saf_dfa details&quot;
 click stkh_req href &quot;#stkh-req&quot; &quot;Open stkh_req details&quot;
     </pre><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
@@ -7256,7 +7608,7 @@ click stkh_req href &quot;#stkh-req&quot; &quot;Open stkh_req details&quot;
 </tr>
 <tr class="row-even"><td><p>Mandatory</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">status</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">^(valid|invalid)$</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^(draft|valid|invalid)$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Mandatory</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">sufficient</span></code></p></td>
@@ -7267,26 +7619,30 @@ click stkh_req href &quot;#stkh-req&quot; &quot;Open stkh_req details&quot;
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">mitigation_issue</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github\.com/[^/]+/[^/]+/issues/\d+$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">safety_relevant</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^(yes|no)$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -7304,7 +7660,7 @@ click stkh_req href &quot;#stkh-req&quot; &quot;Open stkh_req details&quot;
 <tbody>
 <tr class="row-even"><td><p>Mandatory</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">violates</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">feat_arc_sta</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">feat</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">mitigated_by</span></code></p></td>
@@ -7334,6 +7690,7 @@ class aou_req {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -7350,6 +7707,7 @@ class feat_req {
   +status
   +valid_from
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -7366,6 +7724,7 @@ class plat_sec_ana {
   +threat_effect
   +threat_scenario_id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +mitigation_issue [optional]*
@@ -7421,22 +7780,26 @@ click plat_sec_ana href &quot;#plat-sec-ana&quot; &quot;Open plat_sec_ana detail
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">mitigation_issue</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github\.com/[^/]+/[^/]+/issues/\d+$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -7478,6 +7841,7 @@ class plat_sec_threat {
   +status
   +threat_id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -7518,18 +7882,22 @@ click plat_sec_threat href &quot;#plat-sec-threat&quot; &quot;Open plat_sec_thre
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -7553,6 +7921,7 @@ class potential_tool_malfunction {
   +id
   +safety_affected
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +detection_sufficient [optional]*
@@ -7564,6 +7933,7 @@ class tool_req {
   +content
   +id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -7580,6 +7950,7 @@ class tool_req {
 class tool_usecase {
   +id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -7618,26 +7989,30 @@ click tool_usecase href &quot;#tool-usecase&quot; &quot;Open tool_usecase detail
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">detection_sufficient</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^(YES|NO)$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">safety_measures</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.+$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -7685,6 +8060,7 @@ class comp_req {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -7701,6 +8077,7 @@ class real_arc_int {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -7712,6 +8089,7 @@ class real_arc_int_op {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -7762,18 +8140,22 @@ click real_arc_int_op href &quot;#real-arc-int-op&quot; &quot;Open real_arc_int_
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -7815,6 +8197,7 @@ class comp {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -7826,6 +8209,7 @@ class comp_arc_sta {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -7837,6 +8221,7 @@ class logic_arc_int_op {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -7849,6 +8234,7 @@ class real_arc_int {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -7860,6 +8246,7 @@ class real_arc_int_op {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -7913,18 +8300,22 @@ click real_arc_int_op href &quot;#real-arc-int-op&quot; &quot;Open real_arc_int_
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -7971,6 +8362,7 @@ class review_header {
   +reviewers
   +template
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -8015,18 +8407,22 @@ click review_header href &quot;#review-header&quot; &quot;Open review_header det
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -8049,6 +8445,7 @@ classDiagram
 class role {
   +id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -8058,6 +8455,7 @@ class workflow {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -8092,18 +8490,22 @@ click workflow href &quot;#workflow&quot; &quot;Open workflow details&quot;
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -8143,6 +8545,7 @@ class gd_chklst {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -8152,6 +8555,7 @@ class gd_guidl {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -8161,6 +8565,7 @@ class gd_method {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -8170,6 +8575,7 @@ class gd_req {
   +content
   +id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -8179,6 +8585,7 @@ class gd_temp {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -8188,6 +8595,7 @@ class std_req {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -8197,6 +8605,7 @@ class workproduct {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -8247,18 +8656,22 @@ click workproduct href &quot;#workproduct&quot; &quot;Open workproduct details&q
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -8298,6 +8711,7 @@ class std_wp {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -8307,6 +8721,7 @@ class workproduct {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -8342,18 +8757,22 @@ click workproduct href &quot;#workproduct&quot; &quot;Open workproduct details&q
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -8382,6 +8801,7 @@ class feat_req {
   +status
   +valid_from
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -8398,6 +8818,7 @@ class plat_saf_dfa {
   +status
   +sufficient
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +mitigation_issue [optional]*
@@ -8414,6 +8835,7 @@ class stkh_req {
   +status
   +valid_from
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -8426,6 +8848,7 @@ class tool_req {
   +content
   +id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -8495,30 +8918,34 @@ click tool_req href &quot;#tool-req&quot; &quot;Open tool_req details&quot;
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">hash</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testcovered</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^(YES|NO)$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">valid_until</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^v(0|[1-9]\d*)\.(0|[1-9]\d*)(\.(0|[1-9]\d*))?$</span></code></p></td>
 </tr>
@@ -8542,6 +8969,7 @@ class tenet {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -8574,18 +9002,22 @@ click tenet href &quot;#tenet&quot; &quot;Open tenet details&quot;
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -8624,6 +9056,7 @@ classDiagram
 class testcase {
   +id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +derivation_technique [optional]*
@@ -8659,46 +9092,50 @@ click testcase href &quot;#testcase&quot; &quot;Open testcase details&quot;
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">derivation_technique</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">file</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">line</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">result</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">result_text</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">test_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -8746,6 +9183,7 @@ class comp_req {
   +security
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -8764,6 +9202,7 @@ class feat_req {
   +status
   +valid_from
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -8776,6 +9215,7 @@ class gd_req {
   +content
   +id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -8785,6 +9225,7 @@ class potential_tool_malfunction {
   +id
   +safety_affected
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +detection_sufficient [optional]*
@@ -8801,6 +9242,7 @@ class stkh_req {
   +status
   +valid_from
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -8813,6 +9255,7 @@ class tool_req {
   +content
   +id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +hash [optional]*
@@ -8868,50 +9311,54 @@ click tool_req href &quot;#tool-req&quot; &quot;Open tool_req details&quot;
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">hash</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">implemented</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^(YES|PARTIAL|NO)$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">parent_covered</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">parent_has_problem</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">safety</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^(QM|ASIL_B)$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">security</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^(YES|NO)$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">tags</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testcovered</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^(YES|NO)$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -8955,6 +9402,7 @@ class doc_tool {
   +version
   +approver [optional]*
   +author [optional]*
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +reviewer [optional]*
@@ -8967,6 +9415,7 @@ class potential_tool_malfunction {
   +id
   +safety_affected
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +detection_sufficient [optional]*
@@ -8977,6 +9426,7 @@ class potential_tool_malfunction {
 class tool_usecase {
   +id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -9010,18 +9460,22 @@ click tool_usecase href &quot;#tool-usecase&quot; &quot;Open tool_usecase detail
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -9061,6 +9515,7 @@ class tsf {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -9093,18 +9548,22 @@ click tsf href &quot;#tsf&quot; &quot;Open tsf details&quot;
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -9144,6 +9603,7 @@ class doc_concept {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -9153,6 +9613,7 @@ class doc_getstrt {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -9162,6 +9623,7 @@ class gd_chklst {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -9171,6 +9633,7 @@ class gd_guidl {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -9180,6 +9643,7 @@ class gd_method {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -9189,6 +9653,7 @@ class gd_req {
   +content
   +id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -9198,6 +9663,7 @@ class gd_temp {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -9206,6 +9672,7 @@ class gd_temp {
 class role {
   +id
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -9215,6 +9682,7 @@ class workflow {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -9224,6 +9692,7 @@ class workproduct {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -9285,18 +9754,22 @@ click workproduct href &quot;#workproduct&quot; &quot;Open workproduct details&q
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -9364,6 +9837,7 @@ class doc_tool {
   +version
   +approver [optional]*
   +author [optional]*
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +reviewer [optional]*
@@ -9380,6 +9854,7 @@ class document {
   +version
   +approver [optional]*
   +author [optional]*
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +report_version [optional]*
@@ -9395,6 +9870,7 @@ class mod_ver_report {
   +verification_method
   +version
   +applies_to_module_version [optional]*
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +branch_coverage_percent [optional]*
@@ -9407,6 +9883,7 @@ class std_req {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -9416,6 +9893,7 @@ class std_wp {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -9425,6 +9903,7 @@ class workflow {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -9434,6 +9913,7 @@ class workproduct {
   +id
   +status
   +version
+  +bazel_module [optional]*
   +bazel_target [optional]*
   +bazel_type [optional]*
   +source_code_link [optional]*
@@ -9482,18 +9962,22 @@ click workproduct href &quot;#workproduct&quot; &quot;Open workproduct details&q
 <td><p><code class="docutils literal notranslate"><span class="pre">^[0-9]+$</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Optional</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bazel_module</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">^[a-zA-Z0-9_.+~-]+$</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_target</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">bazel_type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^.*$</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Optional</p></td>
+<tr class="row-even"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">source_code_link</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Optional</p></td>
+<tr class="row-odd"><td><p>Optional</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">testlink</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">^https://github.com/.*</span></code></p></td>
 </tr>
@@ -9531,12 +10015,12 @@ click workproduct href &quot;#workproduct&quot; &quot;Open workproduct details&q
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../bazel_macros.html"
+       href="../static_analysis_report.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Bazel macro: <code class="docutils literal notranslate"><span class="pre">docs</span></code></p>
+        <p class="prev-next-title">Static analysis report</p>
       </div>
     </a>
     <a class="right-next"
